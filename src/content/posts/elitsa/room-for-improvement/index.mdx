@@ -1,0 +1,163 @@
+---
+title: Room for improvement
+description: "The newest scenes, the real setup and our posters in the 3D hall"
+date: 2026-11-29
+author: elitsa
+tags: [design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import bothScenes from './both-scenes.png';
+import riserReference from './riser-reference.png';
+import projectorReference from './projector-reference.png';
+import riserRender from './riser-render.png';
+import hallWall from './hall-wall.png';
+import tableReference from './table-reference.png';
+import blenderSetup from './blender-setup.png';
+import galleryReference from './gallery-reference.png';
+import galleryVersion from './gallery-version.png';
+import ambientReference from './ambient-reference.png';
+import ambientModelled from './ambient-modelled.png';
+import posterPosition1 from './poster-position-1.png';
+import posterPosition2 from './poster-position-2.png';
+import updatedHall from './updated-hall.png';
+import emptyPartIdea from './empty-part-idea.png';
+import uplights from './uplights.png';
+import lightNormal from './light-normal.png';
+import lightAimed from './light-aimed.png';
+import postersInHall from './posters-in-hall.png';
+
+## Updating the scenes
+
+Before the expert desks and the client meeting (see <a class="pill" href={withBase('/posts/meet-and-feedback/')}>Meet & feed(back) →</a>), I put the newest versions of both scenes in the 3D hall (see <a class="pill" href={withBase('/posts/hallo/')}>Hallo! →</a>), so we could show exactly where we are. After the meeting I had some time to add more details, so the hall keeps being useful for future demos.
+
+<Figure src={bothScenes} alt="The 3D hall at night: the projection wall between dark beams shows scene 1 with rusty pipes, pale roots and blue water" caption="Both the scenes in the 3D hall." align="wide" />
+
+## Modelling the setup
+
+In the meeting, the client told us what they will provide: ultra short throw projectors, stands, tables, extension cables and some ambient lights. I looked for reference images and followed them to model the pieces in Blender:
+
+- a 20 cm stage riser for the projectors
+- the projector itself: the Vivitek ultra short throw we'll get
+- small tables for the torches
+- a way to hang the posters: with string, like in an art gallery
+
+<ImageRow wide caption="References for the stage riser and the projector, and the modelled riser with the projector and a torch table.">
+  <Figure src={riserReference} alt="A low black stage riser on aluminium legs" />
+  <Figure src={projectorReference} alt="The white Vivitek ultra short throw projector, seen from the front" />
+  <Figure src={riserRender} alt="The modelled stage riser with the projector on it and a torch table next to it in the 3D hall, and a top view of the setup" />
+</ImageRow>
+
+<ImageRow wide caption="References for the small torch tables and the modelled setup in Blender.">
+  <Figure src={hallWall} alt="Photo of the real hall: a concrete wall with steel beams and a tall window" />
+  <Figure src={tableReference} alt="A small high table with a wooden top on a thin aluminium frame" />
+  <Figure src={blenderSetup} alt="Blender screenshot of the hall with the riser, projector and torch tables modelled in" />
+</ImageRow>
+
+<ImageRow wide caption="Hanging posters with string, like in a gallery: the reference (left) and my version (right).">
+  <Figure src={galleryReference} alt="Two visitors looking at paintings hanging from thin strings on a white gallery wall" />
+  <Figure src={galleryVersion} alt="Blender screenshot of a poster hanging from two strings in front of the dark curtains of the hall" />
+</ImageRow>
+
+### How far from the wall?
+
+While modelling the projectors, I checked the numbers. This projector is made to stand 4 to 41 cm from the wall, which gives an image of up to about 3.3 m wide (150"). Our screens are 4.5 m wide, so the back of the projector would need to be about 67 cm from the wall.
+
+That's outside what the projector officially supports. The lens has a fixed zoom and focus, so past 150" the image might not stay sharp, especially at the edges. With 4000 lumens spread over 4.5 × 2.5 m it will also be dimmer, but probably still fine in the dark. That's something we have to test in the hall.
+
+### Ambient lights
+
+The client will also give us some ambient lights, in a custom colour and dimmable. I modelled them and added a spotlight to each one, so they actually light up the hall.
+
+<Figure src={ambientReference} alt="A black battery uplight with four blue LEDs, next to a row of the same lights washing a brick wall in warm yellow light" caption="The ambient lights the client will provide." align="wide" />
+
+<Figure src={ambientModelled} alt="The modelled uplight, a small black box, and a row of them in the 3D hall casting soft cones of warm light up the wall" caption="My modelled versions, each with a spotlight." align="wide" />
+
+### Poster positions
+
+The poster positions aren't final yet. I mainly wanted to see how they could look in the hall and with the lights (see <a class="pill" href={withBase('/posts/sign-the-design/')}>Sign the design →</a>).
+
+<ImageRow wide caption="Two examples of where the posters could go.">
+  <Figure src={posterPosition1} alt="Blender screenshot of the dark hall with two posters hanging on the curtains" />
+  <Figure src={posterPosition2} alt="Blender screenshot with a poster on the left curtain and two uplights lighting the wall further on" />
+</ImageRow>
+
+<Figure src={updatedHall} alt="Blender screenshot of the whole updated hall from above: curtains, posters, uplights, torch tables and the projection walls" caption="The updated hall, with the new details." align="wide" />
+
+### Just for fun
+
+I also had some fun with an idea for the empty part of the hall. It's not planned, but it could be a really cool addition.
+
+<Figure src={emptyPartIdea} alt="Blender screenshot of the empty part of the hall, with a long row of uplights washing the old wall and its tall windows in warm light" caption="An idea for the empty part of the hall." align="wide" />
+
+## Adding the details in code
+
+Then I exported the new room as a `.glb`, added it in the code, and added spotlights. To keep the lights easy to adjust, all their settings are in one place:
+
+```js
+export const UPLIGHT = {
+  color: 0xffd673,
+  intensity: 15,
+  angle: THREE.MathUtils.degToRad(16),
+  penumbra: 0.6, // 0 = hard edge, 1 = edge fades all the way to the middle
+  distance: 7, // metres: no light past this
+  decay: 2, // how fast it fades with distance (2 = real life)
+};
+```
+
+<Figure src={uplights} alt="The 3D hall in the browser: a dark corridor with warm uplights on the far wall, a torch table, and scene 1 on the projection wall to the right" caption="The uplights in the hall." align="wide" />
+
+Most uplights shine straight up, but the ones in front of the posters should light the posters. So each light checks if it belongs to a poster, and if it does, it aims at the centre of that poster:
+
+```js
+const AIM_AT = {
+  uplight_poster_end: 'poster_end',
+  uplight_poster_entrance: 'poster_entrance',
+};
+
+const getAim = (room, lens, position) => {
+  const aimAt = AIM_AT[lens.parent.name];
+  if (aimAt) return getCentre(room.getObjectByName(aimAt));
+  return position.clone().add(new THREE.Vector3(0, 1, 0));
+};
+```
+
+<ImageRow caption="The normal light position (left) and making it aimed at a poster (right).">
+  <Figure src={lightNormal} alt="An uplight in front of the curtain shining straight up, so the light falls above the poster and the poster stays mostly dark" />
+  <Figure src={lightAimed} alt="The same uplight aimed at the poster, which is now fully lit" />
+</ImageRow>
+
+## Adding the posters
+
+Finally, I added the posters I made in Figma: the title poster at the entrance and the meaning poster at the end. In Blender, each poster plane has a material with its own name, and the code puts the matching image on it:
+
+```js
+const POSTERS = {
+  poster_entrance: 'posters/poster1.png',
+  poster_end: 'posters/poster-2-NL.png',
+};
+
+const isPoster = (object) => object.isMesh && object.material.name in POSTERS;
+
+const addPosterImage = async (poster) => {
+  const { material } = poster;
+  const texture = await new TextureLoader().loadAsync(POSTERS[material.name]);
+  texture.colorSpace = SRGBColorSpace;
+  texture.flipY = false;
+  material.map = texture;
+  material.color.set(0xffffff);
+  material.needsUpdate = true;
+};
+```
+
+<Figure src={postersInHall} alt="The title poster Breathe back to Light hanging from strings on the dark curtain, lit warmly from below by an uplight" caption="How the posters look in the hall." align="right" />
+
+## Next steps
+
+- Keep the scenes up to date, since we change them a lot
+- Add the camera above the people and a plan for the cables
+- Possibly add the LED strips and/or the 3D pipes
+- Decide on the final poster positions
+- Then, in build week (7 to 11 December), test it all in the real hall
+
+But first, we explore creating visuals for the installation. From illustration to code, it's a whole process, and we have to iterate a lot to choose the most suitable style.

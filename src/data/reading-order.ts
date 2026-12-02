@@ -41,4 +41,5 @@ export const readingOrder: string[] = [
 	'root-canal',
 	'meet-and-feedback',
 	'round-3rd-times-the-charm',
+	'room-for-improvement',
 ];
