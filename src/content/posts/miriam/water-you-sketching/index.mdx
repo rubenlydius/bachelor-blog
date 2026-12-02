@@ -1,0 +1,71 @@
+---
+title: Water you sketching?
+description: "Creating visual elements for the first scene"
+date: 2026-11-24
+author: miriam
+tags: [design]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import waterBlobs from './water-blobs.png';
+import rootsStructures from './roots-structures.png';
+import rootsStyles1 from './roots-styles-1.png';
+import rootsStyles2 from './roots-styles-2.png';
+import waterStyles1 from './water-styles-1.png';
+import waterStyles2 from './water-styles-2.png';
+import sceneSketch from './scene-sketch.png';
+import pipeRusty from './pipe-rusty.png';
+import pipeBlue from './pipe-blue.png';
+import pipePainted from './pipe-painted.png';
+
+## Final first screen decision
+
+After some initial struggles with the first scene (see <a class="pill" href={withBase('/posts/scenic-struggling/')}>Scenic struggling →</a>), we've made a final decision: electricity coming out of a pipe is the main element on the screen, and a water effect appears wherever people shine their lights. People can move their water around the electricity, and it flows along the electricity lines.
+
+We also want people to slow down. When someone stays still in one spot, a root starts growing from their water, so new life grows out of the water and the electricity.
+
+We chose this version because it's easy to understand, it doesn't look visually busy, and it follows the same interaction principle as the second scene. Our testing also showed that people could see and understand its meaning.
+
+Once we had the full vision, we started thinking about what each element could look like. I began by sketching them in Procreate, so we could then use AI to recreate a similar effect in code.
+
+## Designing the light/water source
+
+When people shine their light on the projection, a small blob of water appears around their light. It wobbles slightly, so its shape keeps changing a little.
+
+Visually, it has a stronger, more opaque outline and a more transparent centre that blend smoothly into each other. If you move your light quickly, the water leaves a small trail and some bubbles behind it to show the speed.
+
+<Figure src={waterBlobs} alt="Five sketches of soft blue water blobs on a dark brown background, each a slightly different wobbly shape; the last one leaves a short trail behind itself" caption="Sketches of the water blob around your light. The last one leaves a short trail when you move quickly." align="wide" />
+
+## Sketching out the roots
+
+We knew we wanted roots, but not exactly how they should look. I sketched several options, playing with blur, edge sharpness and colours. Some versions were based on the references we collected earlier while defining our style. It was hard to judge what would look good in the full projection, and even harder to know what would be possible in code. I also sketched different branch structures to understand what works visually and to be able to explain to the AI what style we want to achieve.
+
+<ImageRow wide caption="Six different branch structures (left), and four different visualisations of the same root structure (middle and right).">
+  <Figure src={rootsStructures} alt="Six sketches of pale blue branching roots on black, each with a different branch structure" />
+  <Figure src={rootsStyles1} alt="Four different visualisations of the same root structure on dark brown, varying in blur, edge sharpness and colour" />
+  <Figure src={rootsStyles2} alt="Four more visualisations of the same root structure on dark brown, varying in blur, edge sharpness and colour" />
+</ImageRow>
+
+## Styling the water
+
+Figuring out how the water should look was a bit of a challenge. I sketched different directions separately and then tried them on the electricity lines. My first sketches were very detailed. Only when I drew them alongside the electricity did I realise the water had to be much simpler, otherwise too much would be happening on screen. In the end, we all agreed that simple single-colour water shapes were the best option.
+
+<ImageRow wide caption="Sketches of stylised water hanging under an electricity root (left and middle), and a sketch of the first scene with pipes, electricity lines and water blobs (right).">
+  <Figure src={waterStyles1} alt="Four sketches of stylised blue water hanging under an electricity root on dark brown" />
+  <Figure src={waterStyles2} alt="Four more sketches of stylised blue water hanging under an electricity root, simpler in shape" />
+  <Figure src={sceneSketch} alt="Sketch of the first scene: rusty pipes in the corners, thin electricity lines spreading across a dark brown background, and simple blue water blobs with small roots growing from them" />
+</ImageRow>
+
+## Continuing on the pipes
+
+We agreed that we want the pipes in 3D, but we weren't sure whether to go realistic or stylised. I first sketched a more realistic version with a rustic feel. Then I tried a smoother dark blue version, and finally a version painted in Procreate. That one is more unique, but I'm not sure it fits the overall style yet. Before choosing, we first need to find out what we can achieve in code for the core elements, and then pick the pipes that fit.
+
+<ImageRow wide caption="A rusty brown 3D pipe, a smooth dark blue 3D pipe, and a blue pipe painted in Procreate with ribbed sleeves.">
+  <Figure src={pipeRusty} alt="Rusty brown 3D pipe bending down and to the side on a dark background" />
+  <Figure src={pipeBlue} alt="Smooth dark blue 3D pipe with the same bends on black" />
+  <Figure src={pipePainted} alt="Blue pipe painted in Procreate, with ribbed sleeves and rings at the joints, on black" />
+</ImageRow>
+
+## Next steps
+
+Now that we have a clearer vision of the smaller elements, it's time to bring them to life in code. We'll see which designs we can achieve with AI and what still needs adjusting.
