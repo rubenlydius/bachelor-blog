@@ -38,4 +38,5 @@ export const readingOrder: string[] = [
 	'you-test-me-right-round-2',
 	'sign-the-design',
 	'water-you-sketching',
+	'root-canal',
 ];
