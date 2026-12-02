@@ -39,4 +39,5 @@ export const readingOrder: string[] = [
 	'sign-the-design',
 	'water-you-sketching',
 	'root-canal',
+	'meet-and-feedback',
 ];
