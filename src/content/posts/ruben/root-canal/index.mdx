@@ -1,0 +1,109 @@
+---
+title: Root canal
+description: "How the first screen grew from a traced drawing into a living root network"
+date: 2026-11-26
+author: ruben
+tags: [development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import waterLightning from './water-lightning.png';
+import waterParticles from './water-particles.png';
+import waterMix from './water-mix.png';
+import waterParticlesLightning from './water-particles-lightning.png';
+import waterDrawn from './water-drawn.png';
+import lungs from './lungs.png';
+import rootsGrowing from './roots-growing.png';
+import pipeXray from './pipe-xray.png';
+import newRoots from './new-roots.png';
+import newRootsDroplets from './new-roots-droplets.png';
+import magneticWater from './magnetic-water.png';
+import sprouts from './sprouts.png';
+
+In <a class="pill" href={withBase('/posts/code-in-bloom/')}>Code in bloom →</a> we showed the first version of scene 1: a dim root network that lights up where water passes, with bulbs that sprout when the water touches them. Since then the scene has gone through five versions. This post follows them: what changed, what we threw away and why.
+
+## Overall approach
+
+The setup stayed the same as before: a web page per experiment, with a panel of sliders to tune it live.
+
+- **Versions behind a switch:** every version of the scene (v1 to v5) is still in the same project, one click away in the panel. A new version starts as a copy of the last one, so we can always flip back and compare.
+- **Variants instead of discussions:** when there were two ways to do something (a water style, a sprout shape, a root layout), both went in behind a toggle.
+
+## Finding the water
+
+Our first idea was to reuse waters we had already built. We tried four: a swirling liquid with lightning running through it, the particle water from the physarum experiment, a mix of the two, and the particle water with lightning added. They were interesting, but none of them felt quite right, so we kept iterating.
+
+<ImageRow wide columns={2} caption="Four different water visualisations: swirling liquid with lightning, particle water, a mix of the two, and particle water with lightning.">
+  <Figure src={waterLightning} alt="Grey root network with peach bulbs on black, and a stretched blob of glowing blue liquid with white lightning running through it" />
+  <Figure src={waterParticles} alt="The same root network with a small cloud of blue particle water from the physarum experiment" />
+  <Figure src={waterMix} alt="The root network with a glowing blue blob that mixes the swirling liquid and the particles" />
+  <Figure src={waterParticlesLightning} alt="The root network with a blue particle blob with lightning, next to the slider panel" />
+</ImageRow>
+
+So based on some of Mirka's drawings (see <a class="pill" href={withBase('/posts/water-you-sketching/')}>Water you sketching? →</a>), I tried to get the water visuals as close as possible to the style we're going for. The water is a small group of particles melted into one blob. Each particle follows its own slowly drifting spot on a soft spring, and the smaller ones are a little slower. When you move, they lag behind, so the blob stretches by itself. Pull too hard and a small piece snaps off as a droplet, then drifts back and joins again. It's brightest at the edge and dark in the middle, so the roots show through.
+
+<Figure src={waterDrawn} alt="The root network with peach bulbs on black, and a small blue water blob with a bright outline and a dark centre, a few droplets trailing behind it" caption="Drawn water visual, v1." align="wide" />
+
+## Lungs that breathe
+
+The theme of the event is breath, so in v2 we reshaped the roots to vaguely look like lungs: a trunk at the top and two lobes.
+
+The sway became breathing. On the in-breath the network rises and widens a little, and the two sides turn slightly apart. Every root breathes at its own moment, and the tips follow just after the centre, as if the air spreads outward. This movement did make the roots look like they were breathing, but it didn't give the calming effect we were looking for, so it didn't get carried over into the following versions.
+
+Since our installation is in the Pompenzaal, and we were already thinking of using some 3D pipe visuals, we also had the idea to place the roots so that they look like they're coming out of a pipe.
+
+<Figure src={lungs} alt="Grey 2D pipe at the top left feeding into the root network, now shaped like lungs with a trunk and two lobes, with one root lit up green toward a bulb" caption="The traced roots reshaped into lungs, coming out of a pipe, v2." align="wide" />
+
+## Into the room
+
+The third version got a fairly large overhaul: the base visual is now a stained brown wall with real 3D pipes.
+
+- The roots became thin hairlines, to find a visual balance between roots and electricity. For now, the roots stand completely still.
+- When the water holds still for a second, a seed forms right there. If no root is close, a new root first grows out to it. Then light runs from the pipe to the seed, and a sprout comes up.
+- Every 7 seconds, a soft pulse of light leaves the pipe and travels out through the roots to their tips, so the network still feels alive without moving.
+- When the water goes behind a pipe, the pipe opens up around it like an x-ray, showing white outlines and blue water flowing through.
+
+<ImageRow wide caption="Roots growing when holding still (left), and going over the pipes reveals the inside (right).">
+  <Figure src={rootsGrowing} alt="Thin pale root hairlines spreading from a dark 3D pipe over a stained brown wall, with a glowing blue sprout where the water held still" />
+  <Figure src={pipeXray} alt="The same scene with the water behind a pipe, which opens up like an x-ray to show blue water flowing through" />
+</ImageRow>
+
+## Back to sketching
+
+The random spread of the roots never quite matched what we had in mind, so for v4 we made a new sketch and copied it by hand as smooth curves. That gave us full control over every root. The lung shape was turned down to a hint. While you drag, small droplets now trickle off the water and are pulled onto the nearest root, where they slowly fade.
+
+<ImageRow wide caption="New roots, copied by hand from a sketch (left), and magnetic water trickling behind the water blob (right).">
+  <Figure src={newRoots} alt="New hand-copied roots as smooth pale curves spreading from the pipe over the brown wall" />
+  <Figure src={newRootsDroplets} alt="The water blob moving across the roots, with small blue droplets trickling off it onto the nearest roots" />
+</ImageRow>
+
+## Magnetic water
+
+To get to this point, we initially wanted the water to act sort of magnetic to the roots. I first tried to make this in code, but in my opinion it never looked good. So I abandoned the magnetic water idea, because I didn't see a logical way to make it look even decent.
+
+The others in the group still liked the idea, so Mirka continued developing the magnetic water in a version of this first screen. This created some discussion, since we now had two versions of the same screen, slightly different in vision and visual styling. I still didn't really like the magnetic water, because it always felt glitchy, not calm and smooth.
+
+<Figure src={magneticWater} alt="Rusty pipes on a brown wall, with the blue water clinging to a root and running out along it in two thin glowing tails" caption="The water clinging to a root, with its tails and glow." align="wide" />
+
+V5 brings the two versions closer together. It borrows the magnetic water from Mirka's first-scene experiments, and the rusty pipes and warm light of her version. To fix the magnetic water, I added some logic so it's only magnetic to the roots when you move your light slowly. When you move too fast, the water behaves like normal.
+
+So near a root, the water is pulled onto it like a magnet and clings to it. It runs out along the root in two thin tails, lights up the root it holds and never sits completely still. When it lets go, a little water stays behind and slowly disappears.
+
+### Further fine-tuning
+
+The last round was all small details:
+
+- **At least three pulses:** pulses went to random root tips, but they often split so late that it looked like one. Now every pulse splits at the centre and runs down at least three main branches.
+- **Wider:** the roots now reach closer to the edges of the screen.
+- **Brighter:** the base opacity went up from 10% to 20%, so the network is just visible before the water arrives.
+- **Glow:** when a sprout forms, a soft blue glow traces the roots up to the sprout.
+- **Two lobes:** the sprouts split into two and breathe smoothly, similar to how the whole root structure moved in some of the earlier versions.
+- **Sprouts stay:** once a sprout animation is done, the sprout stays visible for a few seconds before it retracts and disappears.
+
+<Figure src={sprouts} alt="The root network lit up in blue from the pipe down to a few two-lobed sprouts, with the water clinging to one of the roots" caption="A few sprouts that grew and the water clinging to the roots." align="wide" />
+
+## Bringing it together
+
+`r-testing4` puts the newest versions of both scenes on one page with the flashlight tracking, just like `r-testing2` did. Every flashlight gets its own magnetic water, its own opening in the pipes and its own sprouts.
+
+Next, we'll be testing `r-testing4` with real flashlights on the projection.

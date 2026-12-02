@@ -1,0 +1,79 @@
+---
+title: Meet & feed(back)
+description: "Expert desks and a meeting with the client"
+date: 2026-11-27
+author: elitsa
+tags: [ux]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import pipeSearch from './pipe-search.png';
+import barco from './barco.png';
+import hall3d from './hall-3d.png';
+
+export const board = 'https://www.figma.com/board/OvVLzZy6et4hOgKfZRv6rX/bachelor';
+
+## Preparing our questions
+
+Before the expert desks and the client meeting, we wrote down all the questions we had in mind. More came up during the talks themselves, but it gave us a good start. At every desk, we first shared where we are with the project.
+
+## Expert desk UX
+
+For this expert desk, we shared where we are with the testing (see <a class="pill" href={withBase('/posts/you-test-me-right-round-2/')}>You test me right round 2 →</a>). We explained some of the insights and conclusions from the rounds we held so far: what was good, what was bad, and interesting things we found out or heard about. Here are some of the things we discussed, and the feedback we got:
+
+- People usually don't want to use their phones. They'd rather keep their attention on the experience, which is good news for our torches.
+- Don't worry too much about people keeping the torches. It's okay to assume people are good (Humankind by Rutger Bregman). Think about the size and position of the bins, and remind people to bring them back. Reminding matters more than convincing.
+- Write the return sign for the parents more than the kids: kids might take a torch, but parents will put it back.
+- If 15 or more people are there at once, some people play and others prefer to just watch.
+- When we explain our choices, use the right words: "we spotted a pain point", "we found a need".
+
+## Expert desk VD
+
+Here, we showed our style and talked about how hard it is to translate it into code. We got this feedback:
+
+- Be careful not to make things too dark: projections lose a lot of contrast.
+- Test the amount of blur on the spot, so it stays clear.
+- Use real pipes instead of projected ones, and project on them. That extra dimension would make the whole experience a lot better, and the teacher offered to help with the mapping.
+- The breathing isn't always super clear, and that's okay. It's about the experience.
+- Make the connection much more pronounced, for example with a large animation when it happens, so people notice what they found.
+
+We really liked the idea of making the pipes 3D, in real life. We believe it will add a lot to the experience. We were so excited by this that we immediately started researching what pipes we could use, or more specifically, which pipes we could get our hands on. As it turns out, everything is quite expensive, and it doesn't meet our needs.
+
+<Figure src={pipeSearch} alt="Screenshots of online shops: flexible ducts, foam and cardboard tubes, grey PVC pipe pieces and polystyrene cylinders, with their prices" caption="Our unsuccessful search for pipes, or other materials to make pipes." />
+
+## Expert desk DEV
+
+After the VD desk, we weren't sure how much budget we'd have for both the pipes and the LED strips, so we focused on the pipes and on finding materials.
+
+- Cheap 5V LED strips need a connector (an X-connector pigtail). We can buy those, or cut it off and connect the wires directly.
+- The pipes need to look good, otherwise they lose their effect. They should be white, reused pipes would look dirty, and they need to stand on their own.
+- The school has an old Barco LED system for showing video on LED strips that nobody got working, and we were welcome to try it.
+
+<TwoColumn src={barco} alt="Two of us bent over a table full of cables, power supplies and the Barco box, connecting things by trial and error" caption="Us trying to figure it out." reverse>
+
+We gave the Barco system a go. Nothing was labelled and there were no instructions, so we connected the power supplies and LEDs by trial and error. One power cable was missing, so the LEDs wouldn't turn on, but we did manage to boot the box that sends the video to the LEDs.
+
+</TwoColumn>
+
+## Meeting with the client
+
+The other team in the Pompenzaal had scheduled a meeting with the client, and we had a lot of questions too, so we asked for one as well, since talking is easier than messaging back and forth. We showed our 3D hall (see <a class="pill" href={withBase('/posts/hallo/')}>Hallo! →</a>), which made it really easy to explain everything, and the client liked it. It also helped at every single consult!
+
+<Figure src={hall3d} alt="The 3D model of the hall at night: the projection wall between two dark beams shows scene 1, with rusty pipes, pale roots and blue water" caption="3D model of the installation, updated with the new scenes." align="wide" />
+
+Conclusions after the meeting:
+
+- **Materials:** they provide the projectors, projector stands, tables, extension cables and some ambient lights (custom colour, dimmable). We provide the rest, like the USB and HDMI cables and what we already bought. As long as we stay under budget, it's fine.
+- **Projectors:** ultra short throw, on a low stand about 20 cm above the ground. At about 1 m from the wall, the image is about 2.3 m high, and not touching the floor is good. Putting projectors on the curtains isn't possible, and a barrier in front is necessary.
+- **Sound:** there are two speakers in the Pompenzaal, but the room echoes, so only small sound effects. We need to agree on sound with the other group.
+- **Camera:** it can hang from the anchor points, or from a small wooden construction between the beams, painted black.
+- **Cables:** we tape them down with duct tape and arrange the protection ourselves.
+- **Pipes:** construction shops sell big pipes, like sewer pipes, that don't cost much (actually, they do). Special materials need to be ordered two weeks in advance.
+- **Insurance:** damage during the build is covered by their insurance; if a visitor causes damage, it goes through the visitor's insurance. They also have backup laptops, though older ones.
+- **Build week:** we can start on Monday at 9 AM, the projectors arrive on Monday or Tuesday, there's a test in the dark on Tuesday after 5, and a general rehearsal on Friday. We can stay longer if we need to.
+
+<FigmaEmbed src={board} node="2337-16475" title="Board with our prepared questions and notes from the expert desks and the client meeting" caption="Our board with the prepared questions and notes from the consults, expert desks and the client meeting." align="wide" />
+
+## Next steps
+
+After the meeting, we worked out which cables we need and ordered them. We will look for pipes, figure out the LED strips, and test round 3. Next up: Round 3 results.
