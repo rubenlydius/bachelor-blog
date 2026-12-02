@@ -36,4 +36,5 @@ export const readingOrder: string[] = [
 	'hallo',
 	'pitch-perfect',
 	'you-test-me-right-round-2',
+	'sign-the-design',
 ];

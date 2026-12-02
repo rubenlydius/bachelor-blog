@@ -82,6 +82,15 @@ const style = columns ? `--columns: ${columns}` : undefined;
 		width: auto;
 		margin: 0;
 	}
+	/* A column of figures inside a row, e.g. two small images next to one big one */
+	.image-row > :global(.stack) {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+	.image-row > :global(.stack > .figure) {
+		margin: 0;
+	}
 	@media (max-width: 640px) {
 		.image-row {
 			flex-direction: column;

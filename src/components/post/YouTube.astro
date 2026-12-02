@@ -12,7 +12,7 @@ interface Props {
 const { id, title, caption, align = 'center' } = Astro.props;
 ---
 
-<figure class:list={['figure', 'youtube', align]}>
+<figure class:list={['figure', 'youtube', align]} style="--ratio: 1.7778">
 	<iframe
 		src={`https://www.youtube-nocookie.com/embed/${id}`}
 		title={title}
