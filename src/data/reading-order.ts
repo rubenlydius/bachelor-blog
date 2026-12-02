@@ -40,4 +40,5 @@ export const readingOrder: string[] = [
 	'water-you-sketching',
 	'root-canal',
 	'meet-and-feedback',
+	'round-3rd-times-the-charm',
 ];

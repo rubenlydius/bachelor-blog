@@ -1,0 +1,82 @@
+---
+title: Round 3rd time's the charm
+description: "Testing the new scene 1 and the real setup with two groups"
+date: 2026-11-28
+author: elitsa
+tags: [ux]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import scene1 from './scene-1.png';
+import scene2 from './scene-2.png';
+import returnSign from './return-sign.png';
+import testing1 from './testing-1.png';
+import testing2 from './testing-2.png';
+
+export const board = 'https://www.figma.com/board/OvVLzZy6et4hOgKfZRv6rX/bachelor';
+
+## What we changed for round 3
+
+After round 2 (see <a class="pill" href={withBase('/posts/you-test-me-right-round-2/')}>You test me right round 2 →</a>), we changed scene 1 quite a lot (see <a class="pill" href={withBase('/posts/root-canal/')}>Root canal →</a>), and we set up more of the real installation:
+
+- Scene 1 is a shorter interaction now. We felt too much time went into scene 1, so instead of waking up every bulb, you grow one sprout and move on.
+- Roots with electric currents run out of a pipe. Your light is a small blob of water, and you can see the water inside the pipes when you move over them.
+- Slow down and stand still, and a sprout grows where your light is. Its own small roots breathe slowly and its leaves sway, to show that it's alive.
+- In scene 2, the flowers now stay longer after a connection, so you have time to see them breathe.
+- For the first time, we tested with the real setup: torches in bins, the flashlight sign and the return sign, and we showed the meaning poster at the end (see <a class="pill" href={withBase('/posts/sign-the-design/')}>Sign the design →</a>).
+
+<ImageRow wide caption="Scene 1 (top left) and scene 2 (bottom left) currently, and our &quot;Please return flashlights&quot; sign with a bin of flashlights (right).">
+  <div class="stack" style={`--ratio: ${1 / (scene1.height / scene1.width + scene2.height / scene2.width)}`}>
+    <Figure src={scene1} alt="Scene 1: rusty pipes on a brown wall, with pale roots running out of a pipe, lit-up blue roots leading to two small sprouts, and the water blob on one of them" />
+    <Figure src={scene2} alt="Scene 2: a green stem with small yellow buttercups following a light across the dark wall, and two blue lilies where it meets another light" />
+  </div>
+  <Figure src={returnSign} alt="A tablet showing our Please return the flashlights sign, with a cute hamster holding out a bin, next to a plastic bin with a few small torches" />
+</ImageRow>
+
+## Two groups, not a perfect setup
+
+We tested with two groups: two people in group 1 and three in group 2. In both tests we didn't have the second projector, so we showed the scenes one after the other instead of side by side. With group 1 the setup was even less ideal: another group was talking loudly next to us, which may have affected the results. Scene 2 also didn't have the longer-lasting flowers yet, so we fixed that during the test.
+
+### Group 1
+
+- The interaction worked: one tester found out very quickly that standing still makes a sprout.
+- They read scene 1 very literally, as water lines and roots underground, and didn't see the electricity or the breathing without help. One tester did see lungs.
+- In scene 2, they thought standing still makes the flowers, carried over from scene 1, and they rarely got close to each other.
+- For one tester, moving fast was so much fun that slowing down was hard to discover.
+
+### Group 2
+
+- They understood scene 1 right away: roots from a pipe, electricity, and even "reliving" the old site.
+- They found out on their own that you need to calm down for the plant to grow, and they saw the breathing without help.
+- Scene 2 was their favourite ("this is the part I really like"), but nobody understood why the blue flowers appear. They all stayed in one spot, so their lights rarely met.
+- They wanted something to do together in scene 1, and a clear result that tells you when to move on.
+- They really liked the torches. They'd return them, but expect others, especially children, to keep them.
+
+<ImageRow wide caption="A group of people testing.">
+  <Figure src={testing1} alt="Three testers in a dark room shining torches at the projection of scene 1, with the pipes and roots on the screen" />
+  <Figure src={testing2} alt="Two testers in silhouette shining their lights at scene 1, with blue pipes and two water blobs on the brown wall" />
+</ImageRow>
+
+## Group 1 vs group 2
+
+Group 2 understood scene 1 much better than group 1. Group 1 was smaller and had a noisy, incomplete setup, which may explain part of it. What both groups had in common: finding the sprout by standing still works, moving fast is a lot of fun, and nobody understood the connection flower in scene 2 on their own.
+
+## What we learned about testing
+
+We learned this mostly from testing with group 1, and improved our approach for group 2:
+
+- In a group, people influence each other: if one person sees it a certain way, the others often follow.
+- We asked a bit too much about the meaning. Letting people explore for longer gave more natural reactions.
+
+## Our to-change list
+
+Everything went into a new to-change list. The notes marked G2 come from group 2. The stamps show which notes are just suggestions from testers and which are things we should change.
+
+<FigmaEmbed src={board} node="2126-14439" title="To-change list after round 3" caption="Our to-change/suggestions list after round 3." align="wide" />
+
+## Next steps
+
+- Give the connection flower its own animation, so people see that meeting someone else's light caused it.
+- Give scene 1 a clear ending and, if possible, something to do together.
+- Make the sprout bigger and the bubble more see-through, or add the planned animation, to solve the problem.
+- Build the 3D pipes, and test the full setup with both projectors in the hall during build week.

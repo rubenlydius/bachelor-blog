@@ -91,6 +91,15 @@ const style = columns ? `--columns: ${columns}` : undefined;
 	.image-row > :global(.stack > .figure) {
 		margin: 0;
 	}
+	.image-row > :global(.stack img) {
+		display: block;
+	}
+	/* The image next to a stack fills the stack's full height (the gap between the stacked images included) */
+	.image-row:has(> :global(.stack)) > :global(.figure img) {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+	}
 	@media (max-width: 640px) {
 		.image-row {
 			flex-direction: column;
