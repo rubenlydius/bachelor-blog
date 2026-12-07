@@ -1,0 +1,146 @@
+---
+title: Material searching and ordering
+description: "What we're getting, what we ordered, and what's still open"
+date: 2026-12-01
+author: elitsa
+tags: [ux, design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import hallWall from './hall-wall.png';
+import uplight from './uplight.png';
+import atmosphericLights from './atmospheric-lights.png';
+import stageRiser from './stage-riser.png';
+import projector from './projector.png';
+import plinth from './plinth.png';
+import torchesBought from './torches-bought.png';
+import torchesKeychain from './torches-keychain.png';
+import torchesAluminium from './torches-aluminium.png';
+import usbExtension from './usb-extension.png';
+import hdmiExtension from './hdmi-extension.png';
+import pipesCarDealership from './pipes-car-dealership.png';
+import pipesMarketplaceTubes from './pipes-marketplace-tubes.png';
+import pipesMarketplaceFlat from './pipes-marketplace-flat.png';
+import pipesSewer from './pipes-sewer.png';
+import pipesVentilation from './pipes-ventilation.png';
+import metalWire from './metal-wire.png';
+import woodenSlat from './wooden-slat.png';
+import woodenSlatsTreated from './wooden-slats-treated.png';
+
+## What the client provides
+
+After the client meeting, we knew what Transfo would give us:
+
+- 2 tables
+- 2 ultra short throw projectors (Vivitek), rented from beamerhuren.nl
+- 2 stage risers of 20 cm for the projectors
+- 2 small plinths from the Uitleendienst West-Vlaanderen
+- extension cables for normal power
+- 2 speakers (to share with the other team in the Pompenzaal)
+- some atmospheric lights, dimmable and in a custom colour
+
+To build the whole installation at Transfo, we still needed a few things ourselves.
+
+<ImageRow wide>
+  <Figure src={hallWall} alt="The tall concrete wall of the Pompenzaal with steel beams, a high window and a small light on the floor" />
+  <Figure src={uplight} alt="A black battery-powered uplight with four LEDs glowing blue" />
+  <Figure src={atmosphericLights} alt="A row of uplights on the floor casting warm yellow beams up a brick wall" />
+</ImageRow>
+
+<ImageRow wide caption="What the client provides: atmospheric lights, the stage riser, the ultra short throw projector and the plinths.">
+  <Figure src={stageRiser} alt="A low black stage riser on short aluminium legs" />
+  <Figure src={projector} alt="A white Vivitek ultra short throw projector seen from above" />
+  <Figure src={plinth} alt="A tall, narrow plinth with an aluminium frame and a wooden top" />
+</ImageRow>
+
+## Cameras and torches
+
+We bought the cameras and torches first, because we needed them for testing. For the cameras, we got two Logitech C270 webcams: the same camera the school lent us. It worked well in our tests, and we can lock its exposure, which we need to track the lights in the dark.
+
+For the torches, we compared a few sets of small flashlights and went with a set of 100 small, colourful keychain torches with batteries included. They worked well, almost too well, as they were so bright. We put a bit of paper tape on their light caps to dim the light a bit. We also got baskets to put them in.
+
+<ImageRow wide caption="The torches we chose and bought (left), and some of the torch sets we compared (right).">
+  <Figure src={torchesBought} alt="A pile of small keychain torches in orange, yellow, green and white with clear light caps" />
+  <div class="stack" style={`--ratio: ${1 / (torchesKeychain.height / torchesKeychain.width + torchesAluminium.height / torchesAluminium.width)}`}>
+    <Figure src={torchesKeychain} alt="A set of small, chunky keychain torches in transparent colours" />
+    <Figure src={torchesAluminium} alt="A set of aluminium mini LED torches in different colours, with batteries" />
+  </div>
+</ImageRow>
+
+## Cables
+
+Our laptops won't stand right next to the projectors and cameras (they'll be in a zone in the middle of the Pompenzaal, sectioned off with curtains), so we need longer cables. We ordered two 10 m USB-A extension cables for the cameras and two 5 m HDMI extension cables for the projectors, all female to male, so they fit onto the cables we already have. The normal power extension cables come from Transfo.
+
+<ImageRow caption="The USB-A extension cable we ordered (left) and the HDMI extension cable (right).">
+  <Figure src={usbExtension} alt="A black USB-A extension cable with a male and a female end" />
+  <Figure src={hdmiExtension} alt="A black HDMI extension cable with a male and a female end" />
+</ImageRow>
+
+## The pipe fiasco
+
+At the VD expert desk, the lecturer suggested real 3D pipes on the wall, with our projection on top. We loved the idea and right away started looking for pipes we could actually get. We looked into every way to create the look we wanted while still being able to project on it: styrofoam, cardboard tubes, making them ourselves from cardboard sheets, big cardboard shipping tubes, metal pipes used in building, sewer pipes... If it was tube-shaped and more than 15 cm wide, we looked into it. Most options were expensive, heavy or the wrong colour. The client suggested sewer pipes, but those are red-brown, while the DEV teacher told us the pipes should be white to project on. We also looked on Facebook Marketplace, without luck.
+
+In the end we found white ventilation pipes with thin metal wires inside that hold their rectangular shape. Because they're white, we can project on them, and with the metal wire we can shape one side into a half circle and keep the other side flat, so we can attach the "pipes" to the wall.
+
+<ImageRow wide caption="Some of the pipes we considered buying: cardboard tubes from a car dealership and Facebook Marketplace, and sewer pipes from a DIY store.">
+  <Figure src={pipesCarDealership} alt="Two listings for cardboard tubes from a car recycling company, for €5 and €10 each" />
+  <Figure src={pipesMarketplaceTubes} alt="A row of long cardboard tubes on a carpet" />
+  <Figure src={pipesMarketplaceFlat} alt="A wide, slightly flattened cardboard tube on a red carpet" />
+  <Figure src={pipesSewer} alt="A stack of red-brown PVC sewer pipes in a wooden frame" />
+</ImageRow>
+
+<Figure src={pipesVentilation} alt="Product listing for a white, flexible rectangular PVC ventilation hose of 206 by 62 mm, 3 metres long, for €15.79" caption="The pipes we ended up buying: flexible ventilation hoses." />
+
+## What's still open
+
+Some things we can only decide once we're in the hall during build week:
+
+- **LED strips:** controllable strips (WS2812B with a power supply) can follow our scenes, but they're more expensive. Normal LED strips are cheaper. What we choose depends on how much budget is left.
+- **The camera position:** right above the projector on the stage riser (below the projection), or higher up (above the projection). We'll test both with the projectors in the hall.
+- **Wooden slats:** if the camera goes above the projection, we need wooden slats that fit in the gaps between the beams on the wall. There are no 4.5 m slats, so we'll join two pieces of wood with connector pieces to fill one gap.
+- **Metal wire:** bendable wire to shape the pipes and hang them on the wall.
+
+<ImageRow wide caption="Building materials we're looking at for the pipes and the camera: binding wire and wooden slats.">
+  <Figure src={metalWire} alt="Four listings for rolls of galvanised binding wire of different thicknesses" />
+  <Figure src={woodenSlat} alt="Listing for a raw wooden slat of 19 by 32 mm, 240 cm long" />
+  <Figure src={woodenSlatsTreated} alt="Three listings for treated green wooden slats of 2.1 to 3 metres" />
+</ImageRow>
+
+## Budget
+
+Our budget is a maximum of €250. This is what we've spent so far, and what's still to buy:
+
+<figure class="table">
+
+| Item | From | Cost |
+| --- | --- | ---: |
+| 2x short-throw beamer | beamerhuren.nl | €0 |
+| 2x HDMI extension cable (5 m) | onlinekabelshop.nl | €15.98 |
+| 2x USB-A extension cable (10 m) | onlinekabelshop.nl | €25.98 |
+| Cables shipping | onlinekabelshop.nl | €6.99 |
+| ?x extension cables | ?? Transfo | €0 |
+| 2x small plinth (sokkel) | Uitleendienst West-Vlaanderen | €0 |
+| 1x mobile speaker with battery | ?? Transfo | €0 |
+| 1x stage riser 20 cm | ?? Transfo | €0 |
+| 2x Logitech C270 HD webcam | bol.com | €39.98 |
+| 100x small flashlights | bol.com | €39.95 |
+| Baskets | Action | €1.98 |
+| Pipes | ventilatieshop.be | €42.62 |
+| ?x atmospheric lights | ?? Transfo | €0 |
+| WS2812B LED strips + power supply | Buy, if the budget allows | TBD |
+| Wooden slats + connector pieces | | TBD |
+| Metal wire | | TBD |
+| **Total** | **Budget: max. €250** | **€173.48** |
+
+<figcaption class="mono">Our materials and costs so far. Items marked ?? still need to be confirmed with Transfo.</figcaption>
+</figure>
+
+That leaves about €76 for the LED strips, the wooden slats and the metal wire. We'll see during build week how far it goes.
+
+## Next steps
+
+- Set up the projectors and cameras in the hall and decide on the camera position
+- Shape and hang the pipes
+- Decide on the LED strips with the budget that's left
+
+Before that, let's first look at the improvement of the visuals on our projections.

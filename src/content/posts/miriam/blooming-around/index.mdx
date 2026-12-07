@@ -1,0 +1,135 @@
+---
+title: Blooming Around
+description: "Working out the visuals and logic of the second scene"
+date: 2026-11-29
+author: miriam
+tags: [design]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import branchSketches from './branch-sketches.png';
+import branchesFirstVersion from './branches-first-version.png';
+import branchesTryout from './branches-tryout.png';
+import sceneBranches from './scene-branches.png';
+import lightsApart from './lights-apart.png';
+import lightsTogether from './lights-together.png';
+import lilyBlooming from './lily-blooming.png';
+import lilyParticles from './lily-particles.mov';
+import buttercupsBreathing from './buttercups-breathing.mov';
+import buttercupsAdjusted from './buttercups-adjusted.mov';
+import lilyAlone from './lily-alone.png';
+import lilyBranches from './lily-branches.png';
+import lilyRoots from './lily-roots.png';
+import pipeBlender from './pipe-blender.png';
+import pipeProcreate from './pipe-procreate.png';
+import sceneVersion1 from './scene-version-1.png';
+import sceneVersion2 from './scene-version-2.png';
+import sceneVersion3 from './scene-version-3.png';
+import sceneVersion4 from './scene-version-4.png';
+import sceneVersion5 from './scene-version-5.png';
+import sceneVersion6 from './scene-version-6.png';
+import sceneVersion7 from './scene-version-7.png';
+import sceneVersion8 from './scene-version-8.png';
+import pick1 from './pick-1.png';
+import pick2 from './pick-2.png';
+import pick3 from './pick-3.png';
+import combinedVersion from './combined-version.png';
+import branchParticles from './branch-particles.mov';
+
+## Designing the branches
+
+We had already designed the flowers, but we hadn't decided on the visuals for the branches yet. I explored different directions before choosing one, and then we talked as a team about what we liked. Overall we preferred the simpler branches, leaves with a lower-opacity centre, and the tiny side shoots ending in a small bud (highlighted on the 6th version).
+
+<Figure src={branchSketches} alt="Eight sketches of green branches with leaves on a dark background, with red hearts and +1 notes from the team; the 6th has a circled bud on a tiny side shoot" caption="My branch sketches, with the team's favourites marked. The 6th version shows the tiny side shoot ending in a bud." align="wide" />
+
+Sketching it in Procreate is one thing, but bringing it to life in code is another. I added a subtle gradient to the branch to give it a 3D effect, and tried the leaves with a darker line through the centre first. Below is a comparison of our first version and my first tryout. It isn't perfect yet, but it's closer to the direction we want.
+
+<ImageRow wide caption="Our first version (left) and my first tryout with a gradient and leaves with a darker centre line (right).">
+  <Figure src={branchesFirstVersion} alt="A flat green branch with a few leaves and two yellow buttercups on a dark brown background" />
+  <Figure src={branchesTryout} alt="A glowing green branch with a subtle gradient, a few leaves and a thin side shoot on a dark brown background" />
+</ImageRow>
+
+For now I kept the branches like this so I could work on the logic, but I plan to come back to them later.
+
+<Figure src={sceneBranches} alt="The second scene with rusty pipes in the corners, several lights and green branches growing between them, with blue lilies and yellow buttercups along the branches" caption="The second scene with the new branches." align="wide" />
+
+## Lily blooming still unclear
+
+Our third round of testing (see <a class="pill" href={withBase('/posts/round-3rd-times-the-charm/')}>Round 3rd time's the charm →</a>) showed a few small issues in the second scene. The biggest one was that it was still unclear when the lily appears. People didn't notice that their branch had connected with someone else's. That was because of how the logic worked: if your branch crossed someone else's branch, a lily bloomed, even if their light was quite far away.
+
+So I changed the logic. A lily no longer blooms when you cross someone's branch; you have to bring your light close to someone else's light. When you're close enough, both lights change to the colour of the lily, and a branch grows between the two lights with a lily blooming where they meet.
+
+<ImageRow wide caption="Two lights apart (left), both lights turning the colour of the lily once they're close (middle), and the lily blooming where the branch meets (right).">
+  <Figure src={lightsApart} alt="Two separate lights on a dark background, each with a short green branch" />
+  <Figure src={lightsTogether} alt="Two lights close together, both glowing purple, with a green branch leading to them" />
+  <Figure src={lilyBlooming} alt="A lily blooming on a green branch between two lights" />
+</ImageRow>
+
+This already felt much clearer, but we felt it could be a bit more interesting. So we thought of adding particles to guide people's attention to the lily. We had wanted to use particles from the start, but moved away from the idea because we were worried they might be too heavy to run. With a small number of particles it should be fine. In my version, once two lights are close enough they don't only change colour: particles also float from both lights and meet where the new lily blooms.
+
+<Video src={lilyParticles} title="Two lights coming close together, particles floating from both of them and a lily blooming where they meet" caption="Particles floating from both lights towards the new lily." align="wide" />
+
+## Breathing buttercups
+
+Next to the lilies, the yellow buttercups looked stiff: always seen from the top, always the same angle, and barely moving. So we made them closer to the lilies. They now breathe, their petals slowly closing and opening again. Each one is angled its own way, from a top view to a 3/4 view, and the flower gently nods. They also got a bit smaller and a very light motion blur, so they feel alive but stay clear. Along the way I noticed some of them were floating next to the branch instead of growing from it, so now the centre of every buttercup sits right on the branch.
+
+<Video src={buttercupsBreathing} title="A yellow buttercup on a green branch, slowly opening and closing its petals" caption="The first breathing buttercups." />
+
+After talking to my teammates, they said the buttercups open and close way too much, and that it looks as if they are shrinking. So I changed it: the petals now open a little wider and a little less around fully open, so the average size stays the same and it looks more like breathing.
+
+<Video src={buttercupsAdjusted} title="A yellow buttercup on a green branch on a dark blue background, opening and closing more gently so its size stays the same" caption="The adjusted breathing: the petals move less, so the buttercup no longer looks like it's shrinking." />
+
+On top of that, the buttercup model has two sway shape keys from Blender, which make the petals move slightly. In the end I also removed the motion blur, because it drew every buttercup five times per frame and slowed the scene down.
+
+## Lily staying visible longer
+
+In earlier testing, the flowers disappeared too quickly. This happened because the whole branch disappeared when people moved fast. We decided to keep the lily visible even after the branches are gone, but then it was left alone and looked like it was floating in space.
+
+<ImageRow wide caption="The lily left alone after the branches are gone (left), the lily on its branches (middle), and the lily with its own roots (right).">
+  <Figure src={lilyAlone} alt="A lily floating alone on a dark brown background" />
+  <Figure src={lilyBranches} alt="A lily on a thin green branch in front of a pipe" />
+  <Figure src={lilyRoots} alt="A lily with thin green roots growing out from under it" />
+</ImageRow>
+
+To fix this, the lily now grows its own roots. At first they grew right away, together with the lily, which made it look busy. Now they only start growing when the branches the lily came from are about to disappear under it, so one takes over from the other. I made two versions: one where the roots start as soon as the first branch disappears, and one where they wait for both branches to be gone. I'm not 100% sure which one to go for yet, but for now I'm leaning towards the one that waits for both, because it looks visually cleaner. With the first version, I worry it might become too busy.
+
+## The pipes and overall visuals
+
+I sketched different versions of the whole scene, with different pipe visuals and background colours. For the pipes, I made a model in Blender. For some versions I kept the colours simple, straight from Blender, and for others I exported the pipe to Procreate and illustrated it there to make it a bit more unique.
+
+<ImageRow columns={2} wide caption="The pipe model in Blender and the illustrated version in Procreate (top), and eight versions of the whole scene with different pipes and background colours.">
+  <Figure src={pipeBlender} alt="Two dark pipes with green rings modelled in Blender" />
+  <Figure src={pipeProcreate} alt="A dark pipe with green rings being illustrated in Procreate" />
+  <Figure src={sceneVersion1} alt="Scene version with glowing teal pipes on a dark blue background" />
+  <Figure src={sceneVersion2} alt="Scene version with rusty pipes on a dark brown background" />
+  <Figure src={sceneVersion3} alt="Scene version with blue pipes on a dark blue background, with the settings panel open" />
+  <Figure src={sceneVersion4} alt="Scene version with teal pipes on a dark blue background, with the settings panel open" />
+  <Figure src={sceneVersion5} alt="Scene version with dark blue pipes with blue rings on a dark blue background" />
+  <Figure src={sceneVersion6} alt="Scene version with dark blue pipes with green rings on a dark blue background" />
+  <Figure src={sceneVersion7} alt="Scene version with dark brown pipes with green rings on a dark background" />
+  <Figure src={sceneVersion8} alt="Scene version with dark brown pipes with green rings on a dark background, with the settings panel open" />
+</ImageRow>
+
+I'm still not sure which direction is best. We've also decided to try getting real pipes and projecting onto them, so the pipe visuals will have to be adjusted to the pipes we can get.
+
+## Adjustments after feedback from teammates
+
+I asked my teammates which overall visuals they liked the most, and they picked the three you can see below. Based on that, I created a version that combines the illustrated pipe style with the blue background.
+
+<ImageRow wide caption="The three versions my teammates liked most.">
+  <Figure src={pick1} alt="Scene version with blue pipes on a dark blue background" />
+  <Figure src={pick2} alt="Scene version with teal pipes on a dark blue background" />
+  <Figure src={pick3} alt="Scene version with dark blue pipes with blue rings on a dark blue background" />
+</ImageRow>
+
+<Figure src={combinedVersion} alt="The second scene with illustrated teal pipes on a dark blue background, green branches, yellow buttercups and blue lilies" caption="The combined version: illustrated pipes on the blue background." align="wide" />
+
+## Branches turning into particles
+
+One more thing we wanted to try was an idea we had at the beginning: the branches turning into particles when they disappear. I kept the number of particles very low to make sure it's not too heavy for the laptop. Each particle is a soft dot that's drawn only once and then reused, and they only appear where a part of a branch actually disappears. They spread out a little, get fainter and are gone in about a second.
+
+<Video src={branchParticles} title="A branch disappearing and breaking up into small soft particles that spread out and fade" caption="Branches turning into particles as they disappear." align="wide" />
+
+## Next steps
+
+The visuals are getting there, but in every testing round people missed one thing: sound. So next, we want to try adding sound effects to both scenes, soft and quiet, so they make the breathing easier to notice without taking over the room.

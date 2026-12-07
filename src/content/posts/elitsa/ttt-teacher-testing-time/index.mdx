@@ -1,0 +1,70 @@
+---
+title: "TTT: Teacher testing time"
+description: "Turning Atelier 3 into the Pompenzaal for the experts, and what we learned"
+date: 2026-12-05
+author: elitsa
+tags: [ux, design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import scene1Projector from './scene-1-projector.png';
+import basketTorch from './basket-torch.png';
+import layout from './layout.png';
+import settingUp from './setting-up.png';
+import pipeAndBasket from './pipe-and-basket.png';
+
+## Setting up the space
+
+For the setup (see <a class="pill" href={withBase('/posts/twas-the-night-before-test-mas/')}>Twas the night before Test-mas →</a>), we took our space and moved out the chairs and tables to create an open spot for the testers, just like it will be at the real event. The projector was already hanging from the ceiling, so we could just connect our laptops to it. We only had one projector there, since the other groups working on Transfo also used projections for their projects.
+
+<Figure src={scene1Projector} alt="Scene 1 projected on a screen in the dark room: blue pipes and roots with a glowing light" caption="Scene 1 running on the projector in the dark room." />
+
+## The flashlight station
+
+We stacked two of the little stools from the main area of our campus to stand in for the table where we will put our flashlights. On top we put the sign, the flashlight that stays on at all times, and the basket of torches. We decided it was best to leave one torch on in the basket as well, so people can clearly see what's inside the basket and what they have to do.
+
+For this test moment we didn't get the little lights that will light up the signs so they're visible and the text is readable. That was a mistake, but we still managed to explain and show how it will actually be by turning on a flashlight and pointing it at the sign.
+
+<Figure src={basketTorch} alt="The dark blue basket full of colourful torches, glowing from the one torch left on inside" caption="The basket, with one torch left on so people see what's inside." />
+
+## The layout
+
+The final layout looked something like this:
+
+<Figure src={layout} alt="Top-down layout of our test setup: the projector at the top, two tables with the control laptop and camera, the presentation desk with the desktop monitor on the left, and two small tables as flashlight stations" caption="Our test moment layout, with the control laptop, presentation desk and flashlight stations." align="wide" />
+
+Our coach suggested having a desktop monitor, so we could present the process on a larger screen, which was a great idea. We connected one laptop to it to present the process after letting the lecturers explore and test our installation. The other laptop was connected to the camera and the projector, and was running the experience.
+
+<ImageRow caption="Getting everything running (left), and the pipe and basket in front of the projection (right).">
+  <Figure src={settingUp} alt="Two of us at a table in front of the projection screen in the dark room, setting up the laptops" />
+  <Figure src={pipeAndBasket} alt="Scene 1 on the projection screen, with the bent white pipe and the glowing basket of torches in front of it" />
+</ImageRow>
+
+## How we presented
+
+First we let the experts walk in and try the installation themselves, without explaining anything. After that we moved to the desktop monitor and went through the process. Like we planned, each of us led the part for the expert that matches our role, and the others jumped in when something was missing.
+
+- **UX, Elitsa:** I took the experts through our FigJam board from the start until now. We started at our How Might We questions and went all the way to the testing rounds with our target audience. For each thing we found, I showed the research that backs it up, so it's clear why we changed something, and not only that we changed it.
+- **VD, Mirka:** Mirka explained the thought process behind our visuals and the research we read to back up those choices. She went through the iterations: from the first illustrations, to the 3D models, to the coded tests in the actual experience.
+- **DEV, Ruben:** Ruben talked about what worked and what didn't, and how we're trying to find a balance between accurate tracking, good visuals and a steady frame rate. He explained how the light tracking works, showed our different tests and went through our repositories.
+
+## During the test
+
+During the testing, two of the lecturers tried to take the static light that was set up as the example. That happened because the sign wasn't lit up properly, but we still have to tape the static light down much more securely to avoid this. The makeshift table was also too low and kind of blocked the experience. In the Pompenzaal we will have an actual table with thin legs, so it doesn't block the view. Because it was so low, people also saw the static flashlight first, but once we turned on the flashlight inside the basket, they saw the basket of flashlights first.
+
+## What we will change
+
+From the testing, we wrote down what we should change:
+
+- People expect something to happen in the first scene that tells them "okay, it's done".
+- The time you have to stand still for your sprout to appear is too long. People think it isn't working when it doesn't happen almost immediately.
+- We still need to optimise the first scene.
+- We can make the pipes editable in the experience itself, so we don't have to export from Blender over and over when mapping the digital pipes to the real ones.
+
+We had already seen some of these in our first group of round 4 testing without context, so we knew these issues might come up again during this test.
+
+Our DEV teacher also pointed out that the connection flower in scene 2 works because something clearly happens when two people meet. Scene 1 needs a moment like that too: something from the sprout that tells you it's done. That ties in with the first two points on our list, so this is the main thing we will work on next.
+
+## Up next
+
+Next up are the results from the rest of round 4 testing, where we tested with more people and no context to see if these problems keep coming back.

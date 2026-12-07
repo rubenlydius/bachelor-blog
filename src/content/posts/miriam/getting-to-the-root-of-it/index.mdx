@@ -1,0 +1,113 @@
+---
+title: Getting to the Root of It
+description: "Scene 1 visuals"
+date: 2026-12-02
+author: miriam
+tags: [design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import sceneNewPipes from './scene-new-pipes.png';
+import pipesProcreate from './pipes-procreate.png';
+import electricityOriginal from './electricity-original.png';
+import electricityAdjusted from './electricity-adjusted.png';
+import waterOriginal1 from './water-original-1.png';
+import waterOriginal2 from './water-original-2.png';
+import waterOriginal3 from './water-original-3.png';
+import waterAdjusted1 from './water-adjusted-1.png';
+import waterAdjusted2 from './water-adjusted-2.png';
+import waterAdjusted3 from './water-adjusted-3.png';
+import rootsFigmaMessage from './roots-figma-message.png';
+import rootsFirstPrompt from './roots-first-prompt.png';
+import rootsFinal1 from './roots-final-1.png';
+import rootsFinal2 from './roots-final-2.png';
+import softer1 from './softer-1.png';
+import softer2 from './softer-2.png';
+import softer3 from './softer-3.png';
+import animationOld from './animation-old.mov';
+import animationPrevious from './animation-previous.mov';
+import animationNew from './animation-new.mov';
+
+## Making scene 1 match scene 2
+
+While I was creating the designs for the second scene (see <a class="pill" href={withBase('/posts/blooming-around/')}>Blooming Around →</a>), my teammate worked on adjusting the logic for scene one. Once that logic was ready, it was my turn to take a look at it and try to get it visually close to the second scene I had just designed. I started with the background and the pipes, and then spent more time adjusting the water, the electricity and, mostly, the roots.
+
+## Background and pipes
+
+First, I changed the background and the pipes so they match the style of the second scene. I exported the pipes from Blender to Procreate and illustrated on top of them. I did this quite quickly, because I know we'll still change it once we've figured out how to set up the real 3D pipes. Since that isn't done yet, I wanted a coherent version for the testing moment.
+
+<ImageRow wide caption="The first scene with the new background and illustrated pipes (left), and the design process of the pipe illustration in Procreate (right).">
+  <Figure src={sceneNewPipes} alt="The first scene on a dark blue background with illustrated teal pipes in the corners and thin electricity lines" />
+  <Figure src={pipesProcreate} alt="A pipe being illustrated in Procreate on top of the exported Blender model" />
+</ImageRow>
+
+## Electricity
+
+I slightly adjusted the overall look of the electricity. It's still quite close to the original version. A few details in the branches and sub-branches stood out to me and felt a bit unnatural, so I changed them to make the whole thing feel more natural.
+
+<ImageRow wide caption="The first scene with the original electricity look (left) and the adjusted look (right).">
+  <Figure src={electricityOriginal} alt="Thin grey electricity lines branching out across the first scene from one point" />
+  <Figure src={electricityAdjusted} alt="The same scene with slightly changed electricity branches and sub-branches that look more natural" />
+</ImageRow>
+
+## Water
+
+The water itself was working fine, but I wasn't a big fan of how it looked when it magnetised onto the electricity roots. It always took the same shape, a round blob around the light source or the cursor. I wanted it to spread out more along the root itself, and to be a bit more random: sometimes it spreads out further, and sometimes it stays closer to the original blob.
+
+This was quite a struggle to create in code, and I kept running into issues along the way. Either it didn't look the way I imagined, or it was snapping and lagging. However, in the end I managed to fix it and make it look the way I wanted.
+
+<ImageRow wide caption="The original version: the water always magnetises onto the roots as the same round blob.">
+  <Figure src={waterOriginal1} alt="A round blue water blob snapped onto a thin electricity line" />
+  <Figure src={waterOriginal2} alt="Another round blue water blob on an electricity line" />
+  <Figure src={waterOriginal3} alt="A third round blue water blob on an electricity line" />
+</ImageRow>
+
+<ImageRow wide caption="The adjusted version: the water spreads out along the root, sometimes further and sometimes closer to the original blob.">
+  <Figure src={waterAdjusted1} alt="Blue water stretched out along an electricity line" />
+  <Figure src={waterAdjusted2} alt="Blue water spreading a little along an electricity line" />
+  <Figure src={waterAdjusted3} alt="Blue water spreading further along an electricity line" />
+</ImageRow>
+
+## Root logic
+
+At this point we had two versions of the roots, and neither of them looked great in my opinion. One was a version I had coded earlier. I had tried to adjust it so the roots wouldn't overlap with the electricity lines, but because of that it became a bit of a mess and the logic got overcomplicated. My teammate's version, on the other hand, didn't look enough like roots to me. So I tried to create something in between: the two main branches from my teammate's version, but with more branching out, like in mine.
+
+To explain to Claude what I meant, I wrote everything down in a Figma file. I showed the references, what I didn't like about the roots we had made on my side, and my teammate's version, and I tried to explain what I liked and didn't like about each.
+
+<Figure src={rootsFigmaMessage} alt="A Figma board with the original references, screenshots of both root versions, and notes on what works and what doesn't in each" caption="A visualisation of a message I sent Claude while trying to code the branches." align="wide" />
+
+Based on that, Claude created a first version, but it was too busy with rules, so I asked it to simplify. Then I adjusted how much the roots spread out, because some branches spread out less and some more. I also guided the visuals: how much empty space there should be in the middle, and that the sub-branches shouldn't be too long. Step by step I fixed the logic of how the roots were created, until I got to a result that looked quite good to me, so we kept it.
+
+<ImageRow wide caption="The branches after the first prompt (left) and the final branches in different variations (right).">
+  <Figure src={rootsFirstPrompt} alt="Twelve variations of pale blue branching roots on a dark blue background, busy with many small branches" />
+  <div class="stack" style={`--ratio: ${1 / (rootsFinal1.height / rootsFinal1.width + rootsFinal2.height / rootsFinal2.width)}`}>
+    <Figure src={rootsFinal1} alt="Four variations of the final roots: two main branches with a few sub-branches and space in the middle" />
+    <Figure src={rootsFinal2} alt="Four more variations of the final roots" />
+  </div>
+</ImageRow>
+
+## Root animation
+
+We also had two versions of the animation. In our previous version, the roots started growing and the water started shrinking, but visually it looked like two different objects. I had previously made a version where I tried connecting them, making it look as if the water was creating the roots. I liked the idea, but in my version the visuals felt a bit too thick, blurry and overpowering. So I played with it to find a balance, so that the water flowing into the branches looks interesting and smooth, but not too eye-catching.
+
+<ImageRow wide caption="My old version (left), the version we had (middle) and the new version (right).">
+  <Video src={animationOld} ratio={720 / 552} title="My old version: water flowing into thick, blurry roots" />
+  <Video src={animationPrevious} ratio={720 / 552} title="The version we had: roots growing while the water shrinks separately" />
+  <Video src={animationNew} ratio={720 / 552} title="The new version: water flowing smoothly into thinner roots" />
+</ImageRow>
+
+## A softer look
+
+I also wanted to bring some of the softer blur effects from the second scene into this first scene, so I thought about how we could do that.
+
+In the second scene the lilies breathe with a motion blur, so the first thing I did was add a similar motion blur to the roots while they breathe. In the second scene the branches also turn into particles when they disappear, so I added that here too. Finally, I added a very subtle blur over the screen and on parts of the pipes, so the overall look feels similar between the two scenes.
+
+<ImageRow wide caption="The softer look: roots with a motion blur while they breathe, and a subtle blur over the scene and the pipes.">
+  <Figure src={softer1} alt="Close-up of a sprout with blurred, softly glowing blue roots" />
+  <Figure src={softer2} alt="Another close-up of blurred blue roots under a sprout" />
+  <Figure src={softer3} alt="The first scene with a subtle blur over the screen and on parts of the pipes" />
+</ImageRow>
+
+## Next steps
+
+Next up is getting all our signs and posters ready for print. We still need to work out how to explain photosynthesis, water and light in just a few short lines, which sizes and paper we want, and where everything will hang in the Pompenzaal so visitors actually read it.
