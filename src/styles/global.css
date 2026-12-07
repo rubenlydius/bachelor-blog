@@ -280,3 +280,47 @@ a.pill:hover {
 	--pillar-design: #2a78d6;
 	--pillar-development: #eb6834;
 }
+
+/* Markdown tables in posts (e.g. a budget) */
+.post-body figure.table {
+	margin: 2rem 0;
+}
+.post-body figure.table table {
+	margin: 0;
+}
+.post-body table {
+	width: 100%;
+	margin: 2rem 0;
+	border-collapse: collapse;
+	font-size: var(--text-small);
+}
+.post-body th,
+.post-body td {
+	padding: 0.45rem 1rem 0.45rem 0;
+	border-top: 1px solid var(--color-line);
+	text-align: left;
+	vertical-align: top;
+}
+.post-body th:last-child,
+.post-body td:last-child {
+	padding-right: 0;
+}
+.post-body th {
+	font-family: var(--font-mono);
+	font-weight: normal;
+	color: var(--color-muted);
+}
+.post-body tbody tr:last-child td {
+	border-bottom: 1px solid var(--color-line);
+}
+.post-body td[align='right'],
+.post-body th[align='right'] {
+	text-align: right;
+	white-space: nowrap;
+}
+@media (max-width: 520px) {
+	.post-body table {
+		display: block;
+		overflow-x: auto;
+	}
+}
