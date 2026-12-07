@@ -42,4 +42,5 @@ export const readingOrder: string[] = [
 	'meet-and-feedback',
 	'round-3rd-times-the-charm',
 	'room-for-improvement',
+	'blooming-around',
 ];
