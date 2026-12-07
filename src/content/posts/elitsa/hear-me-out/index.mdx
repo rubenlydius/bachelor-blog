@@ -1,0 +1,93 @@
+---
+title: Hear me out
+description: "Researching, finding and testing sound effects for both scenes"
+date: 2026-11-30
+author: elitsa
+tags: [design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+
+export const board = 'https://www.figma.com/board/OvVLzZy6et4hOgKfZRv6rX/bachelor';
+
+## Why sound, why quiet?
+
+In every testing round, people asked for sound:
+
+- **Round 1:** everyone wanted sound. One tester suggested a breathing sound or a heartbeat to understand the breathing, another said "oh definitely, could be like ASMR".
+- **Round 2:** testers linked the pulsing roots to lungs, which a soft breathing sound could make clearer.
+- **Round 3:** they missed some background sound.
+
+We already knew the sound had to be quiet and calm. The Pompenzaal echoes a lot (we heard it ourselves during our visit), the client asked for only small sound effects, and our theme is breath; the whole event is even meant to give people a break from their busy lives. Still, we wanted to do some research first, so we could back up our choices with proof.
+
+## What the research says
+
+- **Sound adds to the experience.** People who walked through a virtual forest after a stress test only showed a stronger physical recovery when they also heard nature sounds. The same forest without sound didn't have that effect (Annerstedt et al., 2013).
+- **Natural sounds calm us.** After a stressful task, people recovered faster while listening to a fountain with birdsong than to traffic noise (Alvarsson et al., 2010). A review of many studies found that natural sounds improve health and mood, and that water sounds especially make people feel tranquil (Buxton et al., 2021). Water fits our first scene perfectly.
+- **Loud works against calm.** The loudest sound (80 dB) gave the slowest recovery, while the same sound at a lower volume did better (Alvarsson et al., 2010).
+- **Slow and with pauses.** Faster music raises breathing and heart rate, slower music lowers them, and a short silence between pieces relaxed people the most (Bernardi et al., 2006).
+- **Breathing slowly,** around 6 breaths a minute, is linked to a calmer body (Laborde et al., 2022). A soft breathing sound at that pace can make the breathing of the sprouts and flowers easier to notice and invite visitors to breathe along.
+
+So we want soft, natural-sounding effects at a low volume, with quiet moments in between instead of a constant sound. And because everything in the Pompenzaal echoes, we'll agree on one shared background sound with the other group.
+
+<FigmaEmbed src={board} node="2294-16626" title="Our sound board" caption="Our sound board, linking the research and feedback to what we'll do because of it." align="wide" />
+
+## Searching for sounds
+
+I searched for sounds on copyright-free websites like Freesound and Pixabay, and also listened to ASMR videos on YouTube. Searching wasn't easy, as you can't really type "plants growing" or "a sprout breathing" and find what you need. So I collected a lot of sounds of very different things, from burning wood to boiling water. Strange, but once a sound plays together with our visuals, you can't tell what it really is.
+
+<ImageRow wide caption="Some of the ASMR videos we listened to for soft brushing and water sounds.">
+  <YouTube id="MN4lyf0_gf8" title="ASMR brushing you into sleep with soft brushes" />
+  <YouTube id="HIv-lI3yZuw" title="Ultimate water globe ASMR" />
+</ImageRow>
+
+## Why burning paper can sound like breathing
+
+Films do this all the time. Foley artists record everyday objects to make the sounds of a scene. You hear footsteps, rustling clothes or breaking bones, but they were actually made with completely different things. This works because of something the film sound theorist Michel Chion calls synchresis: when a sound and an image happen at exactly the same moment, our brain welds them together and hears the sound as coming from the image (Chion, 1994). So what actually matters is the timing and the character of the sound. And that is why I was able to use the sound of burning paper as the breathing of our sprouts. Such a weird sentence once again.
+
+## Putting the sounds in code
+
+First I pulled the latest changes from our repo, so I had the newest versions of both scenes, and combined them into one Vite project. I used the GUIs that were already there, with a dropdown to switch between versions. Switching reloads the page, so everything is reset properly.
+
+Then I added all the sounds I had collected, organised them in folders, and connected sounds to each action:
+
+- the water bubble moving
+- the water in the pipes
+- a plant growing
+- the water going into the sprout, and the sprout appearing
+- the sprout breathing
+- the connection flower appearing
+- the flowers breathing
+
+Each scene gets a list of its sounds. Every sound has an id, a name for the GUI, the folders it can choose from, a default file, whether it loops or plays once, a volume, and a few extras like a fade. In the GUI I could switch between sounds with a dropdown, and once I found what worked, I set them as the defaults here:
+
+```js
+const sounds = createSounds(gui, 'scene1', [
+  { id: 'water', name: 'water bubble moves', folders: ['water'], file: 'water/04-swoosh-water-noises', mode: 'loop', volume: 0.6 },
+  { id: 'sprout', name: 'sprout grows', folders: ['plants'], file: 'flowers/03-sparkle-healing-magic', mode: 'once', volume: 0.15 },
+  { id: 'xray', name: 'water in the pipes (x-ray)', folders: ['water'], file: 'water/08-underwater-heavy-bubbles', mode: 'loop', volume: 0.5 },
+  { id: 'soak', name: 'water goes into the sprout', folders: ['sprout appears', 'water'], file: 'water/04-swoosh-water-noises', mode: 'once', volume: 0.3, edge: false },
+  { id: 'breath', name: 'sprout breathes', folders: ['sprout breathe', 'breath'], file: 'plants/08-paper-burn', mode: 'loop', volume: 0.3, fade: 0.8 },
+]);
+```
+
+For some sounds I also had to adjust when they start and stop, what triggers them, and whether they loop or play once. Most volumes stay low, in line with the research.
+
+## Next steps
+
+Going further, we will need to:
+
+- Listen to the sounds in the real hall, with the echo (this will be during our build week, where absolutely everything will be adjusted to the space and a lot will probably change)
+- Agree on one background sound with the other group in the Pompenzaal
+- Test the sounds with people in our next round
+
+But first, we will take a look at our long materials search and ordering process.
+
+## Sources
+
+- Alvarsson, J. J., Wiens, S., & Nilsson, M. E. (2010). Stress recovery during exposure to nature sound and environmental noise. *International Journal of Environmental Research and Public Health, 7*(3), 1036–1046. Retrieved 29 November, from <a href="https://www.mdpi.com/1660-4601/7/3/1036" target="_blank" rel="noopener noreferrer">https://www.mdpi.com/1660-4601/7/3/1036</a>
+- Annerstedt, M., Jönsson, P., Wallergård, M., Johansson, G., Karlson, B., Grahn, P., Hansen, Å. M., & Währborg, P. (2013). Inducing physiological stress recovery with sounds of nature in a virtual reality forest: Results from a pilot study. *Physiology & Behavior, 118*, 240–250. Retrieved 29 November, from <a href="https://lup.lub.lu.se/search/publication/cd893e69-84cd-45a2-9449-1096ead51160" target="_blank" rel="noopener noreferrer">https://lup.lub.lu.se/search/publication/cd893e69-84cd-45a2-9449-1096ead51160</a>
+- Bernardi, L., Porta, C., & Sleight, P. (2006). Cardiovascular, cerebrovascular, and respiratory changes induced by different types of music in musicians and non-musicians: The importance of silence. *Heart, 92*(4), 445–452. Retrieved 29 November, from <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1860846" target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC1860846</a>
+- Buxton, R. T., Pearson, A. L., Allou, C., Fristrup, K., & Wittemyer, G. (2021). A synthesis of health benefits of natural sounds and their distribution in national parks. *Proceedings of the National Academy of Sciences, 118*(14), e2013097118. Retrieved 29 November, from <a href="https://www.pnas.org/doi/10.1073/pnas.2013097118" target="_blank" rel="noopener noreferrer">https://www.pnas.org/doi/10.1073/pnas.2013097118</a>
+- Chion, M. (1994). *Audio-vision: Sound on screen* (C. Gorbman, Trans.). Columbia University Press.
+- Laborde, S., et al. (2022). Effects of voluntary slow breathing on heart rate and heart rate variability: A systematic review and a meta-analysis. *Neuroscience & Biobehavioral Reviews*. Retrieved 8 November, from <a href="https://www.sciencedirect.com/science/article/abs/pii/S0149763422002007" target="_blank" rel="noopener noreferrer">https://www.sciencedirect.com/science/article/abs/pii/S0149763422002007</a>
