@@ -46,4 +46,5 @@ export const readingOrder: string[] = [
 	'hear-me-out',
 	'material-searching-and-ordering',
 	'getting-to-the-root-of-it',
+	'printing-press',
 ];
