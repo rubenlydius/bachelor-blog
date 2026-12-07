@@ -47,4 +47,5 @@ export const readingOrder: string[] = [
 	'material-searching-and-ordering',
 	'getting-to-the-root-of-it',
 	'printing-press',
+	'optimus-prime',
 ];

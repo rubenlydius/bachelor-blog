@@ -1,0 +1,68 @@
+---
+title: Optimus Prime
+description: "Optimising the two scenes so they stay smooth and keep their fps for longer"
+date: 2026-12-04
+author: ruben
+tags: [development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import connectionPanel from './connection-panel.png';
+import rootsPanel from './roots-panel.png';
+import frameTiming from './frame-timing.png';
+
+`r-testing5` puts both screens on one page with the flashlight tracking: the root network and the connection screen. Once we tested them properly, both dropped hard when the screen got busy, sometimes to 20 fps. The installation has to run for hours on a fanless MacBook Air, so we wanted a steady 60 without changing the look.
+
+## It wasn't the drawing
+
+> "At first we thought that the visuals were simply too heavy. They weren't the main problem, it was the tracking."
+
+The main problem turned out to be the tracking. Every camera frame, it copied the video into a canvas just to check the exposure for a debug graph. That makes the browser wait for the graphics chip, so the busier the visuals, the longer each frame stalled.
+
+These fixes helped both screens:
+
+- The exposure is now only checked when we capture the background (`B`).
+- The camera went from 1280×720 to 640×360.
+- Frames are now read straight from the camera, so the page never waits. This was the biggest win of all: the connection screen went from dipping into the 20s to sitting locked at 60.
+
+## Two screens, two kinds of heavy
+
+With the camera out of the way, the two screens turned out to be slow for different reasons. The connection screen was heavy in the amount of drawing it repeated. The root screen was heavy in how it drew.
+
+### The connection screen (2): drawing the same thing over and over
+
+<TwoColumn src={connectionPanel} alt="The performance panel of the connection screen: sliders for branch shade and light passes, toggles to cache finished branches and use lighter blur patches, and a list showing the fps with each part turned off" caption="The performance panel of the connection screen." reverse narrow>
+
+Every branch was redrawn from scratch every frame with 16 stroke passes, even the parts that no longer changed. Now the shading uses 3 + 2 passes instead of 9 + 5. The finished parts of branches are drawn once and reused, and the soft blur patches went from 6 blur layers to 1. The screen now holds 60.
+
+</TwoColumn>
+
+### The root screen (1): the blur that kept coming back
+
+<TwoColumn src={rootsPanel} alt="The performance panel of the root screen with toggles for soft blur on roots, group nearby, half-res blur, batch strokes, browser blur, a blur-by dropdown set to canvas blur, and frame timing" caption="The performance panel of the root screen, with the options we tried." reverse>
+
+Here the soft blur on the sprouts' roots was the suspect. Every sprout was blurred separately, with the browser waiting in between. We tried grouping sprouts, blurring at half resolution, batching strokes, and one big layer the browser blurs for us. What worked was a blur done inside the canvas, applied only in the tiles where roots actually are.
+
+</TwoColumn>
+
+Stepping back also turned up hidden costs:
+
+- **The pipes** cut themselves open around every water blob, even far from any pipe: 32 useless copies per frame with 8 lights.
+- **The lit path, pulses and brighter centre** processed large parts of the screen for a few thin roots. Now they only work on their own tiles, which took them from about 14 fps to almost nothing.
+- **Growing sprouts** used the old slow blur, causing a dip every time roots grew.
+
+## Testing on a real screen
+
+The biggest lesson was about measuring. To compare settings quickly, we ran automated tests in a browser without a window. The browser-blurred layer looked like a huge win in those tests (37 → 66 fps), but on a real screen it was much slower. Those tests never show the picture on a screen, and that's where much of the cost was hiding. From then on we only trusted tests on a real screen, with a "frame timing" box in the panel showing where every millisecond goes.
+
+I was testing on my MacBook's Retina display, which draws everything at 2× resolution: 2880×1800 pixels, four times as many as a normal 1× screen of the same size. Every blur and every full-screen layer has to cover all of them, every frame.
+
+<Figure src={frameTiming} alt="The root screen with glowing blue roots and sprouts at 48 fps, with the frame timing box listing how many milliseconds each part of the frame takes" caption="The frame timing box on the root screen, showing where every millisecond goes." align="wide" />
+
+## Thrown away
+
+Reused motion ghosts, drawing the light in tiles, drawing each water blob separately, and a "simpler" sprout style that made the brightness jump. A render resolution slider stays in the panel but at 2× for now: on the laptop it gained far less than promised. A WebGL rewrite of the sprouts stays on the shelf in case we need more.
+
+## Where it stands
+
+The connection screen holds 60. The root screen is much closer and no longer dips while sprouts grow, but it isn't perfectly steady yet. Heat remains the unknown for both screens. Everything so far was tuned on the Retina display at 2×. Once we have the real projector, we'll test on it and adjust the resolution to match. A projector at 1× has far fewer pixels to fill, which should leave more room. Soon we'll do a longer test run with real flashlights on the projection.
