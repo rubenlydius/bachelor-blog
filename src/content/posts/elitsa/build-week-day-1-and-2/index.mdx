@@ -1,0 +1,129 @@
+---
+title: "Build week: day 1 & 2"
+description: "Moving into the Pompenzaal, and a pipe plot twist"
+date: 2026-12-08
+author: elitsa
+tags: [ux, design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import projectorSetup from './projector-setup.png';
+import projectorDaylight from './projector-daylight.png';
+import pompenzaalWindow from './pompenzaal-window.png';
+import workRoom from './work-room.png';
+import workRoomWindows from './work-room-windows.png';
+import viewPylon from './view-pylon.png';
+import viewTower from './view-tower.png';
+import viewSun from './view-sun.png';
+import ferryTheFly from './ferry-the-fly.png';
+import stageRisers from './stage-risers.png';
+import curtainStructure from './curtain-structure.png';
+import cameraTest from './camera-test.png';
+import table1 from './table-1.png';
+import table2 from './table-2.png';
+import controlArea from './control-area.png';
+import cablesWall from './cables-wall.png';
+import cablesProjector from './cables-projector.png';
+import firstFullTest from './first-full-test.png';
+import attachingPipe from './attaching-pipe.png';
+import pipeShadow1 from './pipe-shadow-1.png';
+import pipeShadow2 from './pipe-shadow-2.png';
+import pipeSolution1 from './pipe-solution-1.png';
+import pipeSolution2 from './pipe-solution-2.png';
+
+Build week is finally here! This week we move everything into the Pompenzaal and build the installation in the real space. This post covers our first two days: day 1 was mostly moving in and setting up, day 2 was getting organised and testing in the dark.
+
+## Day 1 (7 Dec)
+
+### Moving in
+
+We packed all our stuff at campus and brought it to Transfo. When we arrived, we got a tour: what we can and can't do, the entrances, and our own spot on the 5th floor where we can work during the week.
+
+### Projectors in broad daylight
+
+The first thing we did was get the projectors and set them up on their boxes. We tested them in the middle of the day, with daylight coming in through the big windows, and they were really good: the image was still vibrant. A big relief, since our whole installation depends on them.
+
+<ImageRow wide caption="Setting up the first projector and testing it in broad daylight.">
+  <Figure src={projectorSetup} alt="Two of us in the empty Pompenzaal, one kneeling next to an ultra short throw projector on the floor in front of the concrete wall" />
+  <Figure src={projectorDaylight} alt="A colourful test image projected on the concrete wall in daylight, with one of us standing in front of it" />
+  <Figure src={pompenzaalWindow} alt="A tall window high up in the dark concrete wall of the Pompenzaal, with daylight coming in" />
+</ImageRow>
+
+### Our work room on floor 5
+
+After that we went upstairs to plan our next steps for the coming days. We wrote our to-dos and finished some blog posts, while the others fixed things in the code and worked on optimising it. This room became our base for the week.
+
+<ImageRow columns={3} caption="Our work room on the 5th floor and its views, and Ferry the fly, our new roommate.">
+  <Figure src={workRoom} alt="A big empty room with a red steel ceiling grid and a row of tall windows" />
+  <Figure src={workRoomWindows} alt="The long row of windows in the work room, with high tables standing in front of them" />
+  <Figure src={viewPylon} alt="The view from the 5th floor: an electricity pylon, rooftops and trees under a grey sky" />
+  <Figure src={viewTower} alt="A brick tower of the Transfo site seen through a big window, with blue sky behind it" />
+  <Figure src={viewSun} alt="The sun shining through the steel window frames of the work room" />
+  <Figure src={ferryTheFly} alt="Close-up of a fly sitting on a window frame" />
+</ImageRow>
+
+### Stage risers, tables and curtains
+
+In the meantime the other materials got delivered. We spent a lot of time setting up tables, and lifting and moving the heaviest, biggest stage risers we could find to put the projectors on. With those in place we could test the projector height and how far it has to be from the wall. We also had a look at how the curtain structure was being set up around our space.
+
+<ImageRow caption="Moving the giant stage pieces, and the curtain structure going up.">
+  <Figure src={stageRisers} alt="A pallet truck next to a big stack of black stage risers in a storage room" />
+  <Figure src={curtainStructure} alt="Black metal poles and bars of the curtain structure standing in the Pompenzaal" />
+</ImageRow>
+
+<Figure src={cameraTest} alt="A faint projection on the concrete wall, with the projector on a stage riser and a laptop on a high table in front of it" caption="The setup on the stage pieces, with a first camera test." />
+
+<ImageRow caption="The tables we got. The first ones were too big, so we were worried we weren't getting the ones we ordered.">
+  <Figure src={table1} alt="A laptop on a big round high table in front of the projection on the wall" />
+  <Figure src={table2} alt="The same big round table with the laptop, seen from further back" />
+</ImageRow>
+
+To end the day, we bought wire at the hardware store to attach the pipes to the wall.
+
+## Day 2 (8 Dec)
+
+### Getting organised
+
+On day 2 we grabbed the materials that had arrived: the actual tables we ordered and the speaker. We got extension cords and did some cable management, since we had left everything a mess the day before. We also got two tables for the sectioned-off work area, so we can work from there and use them as our control tables during the event. Then we went up to the work room to plan the day, and worked on the code and visuals.
+
+<ImageRow caption="Our control area, cables sorted.">
+  <Figure src={controlArea} alt="Top view of a dark table with two laptops, cables and a bowl of snacks" />
+  <Figure src={cablesWall} alt="A cable running neatly along the bottom of the concrete wall" />
+  <Figure src={cablesProjector} alt="Top view of the projector on the floor next to a white ventilation pipe, with its cables tucked away" />
+</ImageRow>
+
+### Testing in the dark
+
+When it got dark, we went down to the Pompenzaal to test with the cameras and everything. One setup worked! We fixed a few issues with lag, and a problem with our light checker: it was only counting round shapes as a light, which caused a few issues, but we fixed that too.
+
+<Figure src={firstFullTest} alt="Someone shining a light at the projection in the dark Pompenzaal, with the pipes and roots lit up on the wall" caption="The first full test in the Pompenzaal." align="left" />
+
+And of course not everything went that smoothly. One of the extension cables from the camera to the laptop didn't work: the camera starts, the light turns green for a second, and then it turns off. We tried everything we could think of, but nothing worked, so we messaged the online shop and are waiting for their answer. This one became a whole story, so it gets its own post.
+
+<div style="clear: both" />
+
+### The pipes: a plot twist
+
+We also tested projecting on the pipes once we got one on the wall. Attaching it was hard and took long, since we didn't have a ladder to easily go up and down the beams to attach the wire and wrap it around the pipes.
+
+<Figure src={attachingPipe} alt="One of us climbing a steel beam to attach wire high up, while another holds the white ventilation pipe below" caption="Attaching the first pipe to the wall, still without a ladder." align="left" />
+
+When we finally projected on it, we realised a big mistake. Our projectors are ultra short throw, not regular ones, so they project from the ground right below the wall. That made the shadow of the pipe very big. We could avoid it by squishing the pipes flat against the wall, but then we lose the whole point of having them physically.
+
+<ImageRow caption="The shadow problem.">
+  <Figure src={pipeShadow1} alt="The white ventilation pipe on the wall in the blue projection, casting a big dark shadow next to it" />
+  <Figure src={pipeShadow2} alt="Closer view of the pipe and its large shadow cutting through the projected digital pipe" />
+</ImageRow>
+
+In the end we came up with a new idea: the ventilation pipes will continue the digital pipes into the real world. Where a pipe ends on the projection, it continues as a physical tube outside the projection. We also want to wrap a pipe along the beams between the two walls, so it looks like it connects the pipe from the first scene to the second one.
+
+<ImageRow caption="The solution :D">
+  <Figure src={pipeSolution1} alt="A physical pipe at the bottom of the wall continuing where the projected digital pipe ends" />
+  <Figure src={pipeSolution2} alt="One of us holding the physical pipe where the digital pipe leaves the projection, running along the beam" />
+</ImageRow>
+
+To make the digital pipes line up with the real ones, we started making a pipes editor, so we can move the pipes around in the experience itself. More on that in a later post.
+
+## Up next
+
+In the next post, we tackle the issues we found during testing, regarding the visuals of the experience. We will create better and clearer animations, visual cues, and just overall looks.
