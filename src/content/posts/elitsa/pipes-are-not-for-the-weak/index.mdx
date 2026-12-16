@@ -1,0 +1,171 @@
+---
+title: "Pipes are not for the weak"
+description: "A pipe editor, so the digital pipes can follow the real ones"
+date: 2026-12-09
+author: elitsa
+tags: [development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import firstPipes from './first-pipes.png';
+import editMode from './edit-mode.png';
+import decorations from './decorations.png';
+import pipesGrey from './pipes-grey.png';
+import pipesTextured from './pipes-textured.png';
+import hallLiningUp1 from './hall-lining-up-1.png';
+import hallLiningUp2 from './hall-lining-up-2.png';
+
+## Why we needed it
+
+At the test moment the lecturers suggested making the pipes' position editable (see <a class="pill" href={withBase('/posts/ttt-teacher-testing-time/')}>TTT: Teacher testing time →</a>). Then, on day 2 of build week, we found out the physical pipes can't go inside the projection because of the shadows, so now they continue the digital pipes outside of it (see <a class="pill" href={withBase('/posts/build-week-day-1-and-2/')}>Build week: day 1 & 2 →</a>). That means the digital pipes have to end exactly where the real ones start, and we only know where that is once the real pipes hang in the hall. Our ventilation pipes are flexible, so their shape can change too. Moving Mirka's fixed 3D models around by hand or exporting them from Blender again every time was not going to work.
+
+My plan was:
+
+- Start from the centre lines of Mirka's Blender pipes
+- Give each pipe a start and an end point (the end is where the roots and drops come out)
+- Make the pipes and their turning points movable
+- Build the tubes in three.js
+- Add and remove pipes, and add points inside a pipe
+- Add the rings and sleeves decorations and move them along the pipes
+- Try to add Mirka's textures
+- Save the layout to a file and in the browser, so nobody has to change the code
+
+## Blender or code?
+
+I started by asking Claude Code if this should be done in Blender with nodes or in code. I worked in a new experiment, `e-pipes`, step by step: it explains each step, I review and test it, answer a few check questions to make sure I understand the code, and commit it myself.
+
+My prompt for Claude Code:
+
+> "In both scenes there are pipes which are 3D models. We had the idea to add pipes in real life and project on them, but right now it will be very hard to move the pipes and adjust their length/width as we wish, since first we have to install the pipes in real life and then move the digital pipes to where we want them to be. Do you know if that should be done in Blender with nodes, or can it be done in code? I suppose in code, and we can have a button in the GUI like 'edit pipes'."
+
+The answer was code: a lot of our scenes already depend on each pipe's centre line (the water in the x-ray, the roots going around and behind the pipes, the drops). If the shape changes in code, the mesh and the centre line change together, so everything stays lined up.
+
+Its first idea was still to stretch Mirka's models. I explained that our pipes are flexible and asked if we could add turns like adding points to a vector. That became the whole idea of the editor.
+
+## A pipe is just a path
+
+A pipe is a list of points, like a path made with the pen tool, plus a thickness. The last point is the open end. Positions are stored in window heights instead of pixels, so the layout fits any screen or projector.
+
+```ts
+export interface Pipe {
+  id: string;
+  points: Point[]; // at least 2; the last one is the open end
+  radius: number;  // half the pipe's thickness
+  bend: number;    // how wide a turn is
+}
+
+// positions in window heights: y 0 = top, 1 = bottom
+export function toPx(p: Point, windowHeight: number): Point {
+  return { x: p.x * windowHeight, y: p.y * windowHeight };
+}
+```
+
+At every corner the code makes a rounded bend by itself, so we never have to place corner pieces. The straight part is cut back a bit before the corner, and a curve joins the two cut ends. Then three.js builds the tube around that path.
+
+```ts
+for (let i = 1; i < pts.length - 1; i++) {
+  const corner = pts[i];
+  const before = pts[i - 1];
+  const after = pts[i + 1];
+  const cut = Math.min(bend, corner.distanceTo(before) / 2, corner.distanceTo(after) / 2);
+  const bendStart = corner.clone().lerp(before, cut / corner.distanceTo(before));
+  const bendEnd = corner.clone().lerp(after, cut / corner.distanceTo(after));
+  path.add(new THREE.LineCurve3(from, bendStart));
+  path.add(new THREE.QuadraticBezierCurve3(bendStart, corner, bendEnd));
+  from = bendEnd;
+}
+path.add(new THREE.LineCurve3(from, pts[pts.length - 1]));
+const tube = new THREE.TubeGeometry(path, rings, radius, 24, false);
+```
+
+<Figure src={firstPipes} alt="Two plain grey 3D pipes on a black background, each with rounded bends and an open end" caption="The first pipes built in code, with rounded bends." align="wide" />
+
+## Editing the pipes
+
+Pressing `E` turns on edit mode, with a dot on every point and a ring on the open end:
+
+- Drag a point to move it, or drag the pipe to move the whole thing
+- Double-click a pipe to add a point (a new turn), right-click a point to delete it
+- Add or delete whole pipes, and change the thickness and bend size in the panel
+- `Ctrl/⌘` + `Z` to undo and `Shift` + `Ctrl/⌘` + `Z` to redo
+
+While testing it, I realised snapping was absolutely necessary: I kept moving a point by a pixel by accident, and the pipe wasn't straight anymore. Now a point snaps to the x or y of other points within 10 px, with a dashed guide line, so straight parts stay exactly horizontal or vertical. Holding `Alt` turns it off.
+
+```ts
+// x and y snap separately: within 10 px of another point's x (or y), take that value
+this.pipes.forEach((other, i) => {
+  other.points.forEach((p, j) => {
+    if (i === pipe && j === point) return;
+    if (Math.abs(p.x - mouse.x) < bestX) { bestX = Math.abs(p.x - mouse.x); x = p.x; }
+    if (Math.abs(p.y - mouse.y) < bestY) { bestY = Math.abs(p.y - mouse.y); y = p.y; }
+  });
+});
+```
+
+<Figure src={editMode} alt="The pipe editor in edit mode: dots on the pipe points, a dashed snap guide line and the settings panel on the right" caption="Edit mode: dragging points and the snap guide." align="wide" />
+
+## Saving
+
+Every change is kept in the browser right away (localStorage), so a reload loses nothing. **Save layout** writes it to `public/pipe-layout.json`, which goes into git, so the whole team gets it and the scenes can read it later. If a teammate pushed a new layout, **load last saved file** throws away your browser edits and loads theirs.
+
+```ts
+/** On start = the browser's edits, else the file, else the defaults */
+export async function loadLayout() {
+  const browser = loadBrowser();
+  if (browser) return { pipes: browser, from: 'browser' };
+  const file = await loadFile();
+  if (file) return { pipes: file, from: 'pipe-layout.json' };
+  return { pipes: structuredClone(DEFAULT_PIPES), from: 'defaults' };
+}
+```
+
+## Rings, sleeves and end caps
+
+The pipes in Mirka's drawings have decorations: an end cap on the open end, pairs of thin rings, and sleeves. Our real ventilation pipes won't have them, but they make the digital pipes look like hers. The end cap is added automatically. Ring pairs and sleeves are drag and drop: click **+ ring pair** or **+ sleeve**, drop it on a pipe and slide it along. Each one remembers which straight part it is on and how far along, so it moves with the pipe, and it never goes into a bend.
+
+<Figure src={decorations} alt="The grey pipes with an end cap on the open end, a pair of thin rings and a sleeve placed along the straight parts" caption="The decorations, placed by hand." align="wide" />
+
+## Mirka's textures
+
+The plain grey pipes didn't look like ours at all, so I wanted Mirka's painted textures on them.
+
+My prompt for Claude Code:
+
+> "Can you also somehow add the textures from Mirka's pipes? I don't want to use baked ones as we need the textures to be procedural. I think I just need a texture for the pipe length-wise and one for each decoration, but now that I see the pipes in r-testing5 maybe it needs to be more specific, because the shiny part is on the correct side even if the pipe is vertical."
+
+This was the hardest part. Mirka painted her textures as an atlas: her 3D model cut open and laid flat, with the light painted into every piece, on the side that faces the light in her model. On our pipes, which can point any way, that shine would end up on the wrong side.
+
+The first try looked grey, because it cut the wrong rows out of the atlas and stretched them. I asked for the right parts for the rings, caps and sleeves, and to switch the piece depending on whether the pipe is vertical or horizontal. So Claude read her model to find which part of the atlas belongs to which piece, and cut out only the front half of each piece, with the lit edge at the top. The code then works out, for every point of the pipe, which way it faces compared to the light, and picks the row of her painting that fits. That way her shine always lands on the lit side: on top of a horizontal part, on the left of a vertical one, and in between on a diagonal.
+
+```ts
+side.set(-t.y, t.x, 0).normalize();
+if (side.dot(KEY_LIGHT) < 0) side.negate();
+// 0° = facing us, +90° = facing the light, -90° = facing away
+const angle = Math.atan2(n.dot(side), n.dot(TOWARDS_US));
+const v = 0.5 + angle / Math.PI; // the top row of Mirka's piece = the lit edge
+```
+
+There was still a diagonal line in every bend, where the shine jumped from one side to the other. Now the shine fades to the middle of her painting where the pipe points at the light, and comes back on the other side, so it slides smoothly through the bend.
+
+<ImageRow wide caption="Plain grey (left) vs Mirka's textures (right).">
+  <Figure src={pipesGrey} alt="The pipes in plain grey, with their rings, sleeves and end caps" />
+  <Figure src={pipesTextured} alt="The same pipes with Mirka's painted blue textures, with the shine on the lit side" />
+</ImageRow>
+
+## Using it in the hall
+
+Then it was time to use it for real, since we needed it to work. With the projection on the wall, we turned on edit mode and dragged the points until each digital pipe ended exactly where the physical pipe starts, so the real tube looks like it carries on from the projection. Then we saved the layout to the file.
+
+<ImageRow caption="Lining up the digital pipes with the physical ones in the Pompenzaal.">
+  <Figure src={hallLiningUp1} alt="The projected blue pipes on the wall in the dark hall, with a laptop in front showing the pipe editor" />
+  <Figure src={hallLiningUp2} alt="The projected pipes ending where a physical ventilation pipe continues up along the wall, with the laptop in the foreground" />
+</ImageRow>
+
+## Next steps
+
+- Let both scenes read `pipe-layout.json`, so the roots and drops start from the new pipe ends
+- Use the separate Procreate layers without the painted light, for cleaner textures
+
+## Up next
+
+Next we will look at how day 3 and 4 of our build week went.
