@@ -58,4 +58,5 @@ export const readingOrder: string[] = [
 	'camera-problems',
 	'build-week-day-5',
 	'finhally',
+	'an-eventful-evening',
 ];
