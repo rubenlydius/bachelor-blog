@@ -1,0 +1,166 @@
+---
+title: "finHALLy"
+description: "Updating our 3D Pompenzaal to look like the real thing"
+date: 2026-12-12
+author: elitsa
+tags: [design]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import hallBefore from './hall-before.png';
+import postersMoved from './posters-moved.png';
+import realPipes1 from './real-pipes-1.png';
+import realPipes2 from './real-pipes-2.png';
+import pipe1Model from './pipe-1-model.png';
+import realBeamPipe1 from './real-beam-pipe-1.png';
+import realBeamPipe2 from './real-beam-pipe-2.png';
+import realBeamPipe3 from './real-beam-pipe-3.png';
+import pipe2Tries from './pipe-2-tries.png';
+import realGlow from './real-glow.png';
+import glowModel1 from './glow-model-1.png';
+import glowModel2 from './glow-model-2.png';
+import pipe3Real from './pipe-3-real.png';
+import pipe3Model from './pipe-3-model.png';
+import tablesFromAbove from './tables-from-above.png';
+import hangingTorchesReal from './hanging-torches-real.png';
+import hangingTorchModel from './hanging-torch-model.png';
+import curtainsModel from './curtains-model.png';
+import ropeReal from './rope-real.png';
+import ropeModel1 from './rope-model-1.png';
+import ropeModel2 from './rope-model-2.png';
+import bumpReal from './bump-real.png';
+import bumpModel from './bump-model.png';
+import cameraModel from './camera-model.png';
+import torchStationReal from './torch-station-real.png';
+import torchStationModel from './torch-station-model.png';
+import jerryReal from './jerry-real.png';
+import jerryModel from './jerry-model.png';
+import lowPolyTorch from './low-poly-torch.png';
+import jerryLit from './jerry-lit.png';
+import hallBrowser from './hall-browser.png';
+import pipesLedBrowser from './pipes-led-browser.png';
+import torchStationBrowser from './torch-station-browser.png';
+import jerryPosterBrowser from './jerry-poster-browser.png';
+
+Our 3D model of the Pompenzaal (see <a class="pill" href={withBase('/posts/hallo/')}>Hallo! →</a>) helped us plan the installation for weeks. But by the end of build week, the real hall looked quite different: the pipes, posters and tables had moved, and lots of little things were added. So I updated the 3D hall until it matched what we actually built.
+
+<Figure src={hallBefore} alt="The old 3D hall: both scenes on the dark wall with the original pipe layout and the stage risers below" caption="The 3D hall before the update." />
+
+## Moving the posters
+
+The posters ended up in different spots in the real hall, so they moved in the model too.
+
+<Figure src={postersMoved} alt="The 3D hall with the posters hanging on the black curtains in their new spots" caption="The posters in their new place." align="wide" />
+
+## Pipe 1: out of the stage riser
+
+The pipes were the biggest job. I modelled each one after how we really hung it. The first one comes up out of the stage riser of scene 1 and carries on as the digital pipe.
+
+<ImageRow caption="The real pipes on the wall.">
+  <Figure src={realPipes1} alt="The real pipe coming up from the stage riser and carrying on as the projected pipe, with one of us on a ladder" />
+  <Figure src={realPipes2} alt="The glowing projected pipes on the wall, with the pipe editor on a laptop in front" />
+</ImageRow>
+
+<Figure src={pipe1Model} alt="The 3D model of the stage riser with the projector and pipe 1 coming out of it" caption="Pipe 1 in the model." />
+
+## Pipe 2: the tricky one
+
+The pipe around the beam was very hard to place. First I had to add the indents of the beams to the model, and then I moved, bent and shaped the pipe until it sat in the indent just like ours does in real life.
+
+<ImageRow caption="The real pipe going around the beam.">
+  <Figure src={realBeamPipe1} alt="The pipe running from scene 1 around the beam towards scene 2 in the real hall" />
+  <Figure src={realBeamPipe2} alt="Close-up of the white pipe sitting in the indent of the beam" />
+  <Figure src={realBeamPipe3} alt="The pipe turning around the beam towards the second projection" />
+</ImageRow>
+
+<Figure src={pipe2Tries} alt="Three versions of the 3D pipe bent around a beam, each shaped a bit differently" caption="A few tries at shaping pipe 2." />
+
+## Let them glow
+
+The real pipes have LED strips inside, so the model got them too. All three pipes share one material: white PVC with a blue glow. The glow comes from a small gradient image packed into the Blender file, so it also works when we export it to three.js (as an emissive texture). Inside each pipe, a thin glowing strip runs along the flat back, just like our LED strips. You can't see the strip through the pipe, but it shows where the light comes from.
+
+<ImageRow caption="The real glow (left) and the glowing pipes in the model (middle, right).">
+  <Figure src={realGlow} alt="The real pipes glowing blue in the dark hall, next to the projection" />
+  <Figure src={glowModel1} alt="The 3D pipes with a blue glow in the dark model" />
+  <Figure src={glowModel2} alt="The glowing 3D pipes from another angle, with the stage riser below" />
+</ImageRow>
+
+## Pipe 3: framing the poster
+
+The last pipe needed some changes. In real life we hung the meaning poster below the pipe's end instead of under its straight part, so the pipe frames the poster. The model now does the same.
+
+<ImageRow caption="Pipe 3 and the meaning poster, real and in 3D.">
+  <Figure src={pipe3Real} alt="The real pipe ending just above the meaning poster on the wall" />
+  <Figure src={pipe3Model} alt="Pipe 3 in the model, ending above the lit meaning poster" />
+</ImageRow>
+
+## Tables, torches and curtains
+
+The tables moved to the corners, out of the way of the projection. Afterwards, the always-on torches had to move too: from the middle of the tables to hanging on a wire from the curtain poles. I also changed their size and colour so they look like the real ones.
+
+<Figure src={tablesFromAbove} alt="Top view of the 3D hall with the tables moved to the corners" caption="The tables in the corners, seen from above." align="left" />
+
+<ImageRow caption="The hanging torches (circled) and the torches and curtains in the model.">
+  <Figure src={hangingTorchesReal} alt="Visitors at the installation, with the two torches hanging from the curtain poles circled in red" />
+  <Figure src={hangingTorchModel} alt="A green 3D torch hanging from a wire in front of the black curtain" />
+  <Figure src={curtainsModel} alt="The black curtains in the model, with the torches lighting up the posters" />
+</ImageRow>
+
+## Rope, light and cables
+
+Along the front, we added the rope that keeps people out of the projector area, with an LED strip on the floor below it. The speed bump covering the cables in the middle went in too, and so did the cameras.
+
+<ImageRow caption="The rope with its LED strip, real and in 3D.">
+  <Figure src={ropeReal} alt="The real rope along the front with the LED strip glowing on the floor below it" />
+  <Figure src={ropeModel1} alt="The rope between the tables in the 3D model" />
+  <Figure src={ropeModel2} alt="The rope and the light strip along the floor in the dark model" />
+</ImageRow>
+
+<ImageRow caption="The cable bump and a camera.">
+  <Figure src={bumpReal} alt="The real speed bump on the floor near the stage riser" />
+  <Figure src={bumpModel} alt="The speed bump in the 3D model, with the cables running under it" />
+  <Figure src={cameraModel} alt="A 3D camera on the floor next to the stage riser" />
+</ImageRow>
+
+## Signs, baskets and, of course, Jerry
+
+Last, the tables got their signs and baskets of torches and, of course, Jerry (see <a class="pill" href={withBase('/posts/twas-the-night-before-test-mas/')}>Twas the night before Test-mas →</a>). His card is cut out of a close-up photo of our real sign and stands in the basket, so he peeks over the rim. A white stem goes down to the bottom of the basket, so he doesn't float when you look from above, and the "je zaklampje" label sits on the front. The cut-out images are packed into the Blender file and export to three.js with see-through edges. Only his cardboard arms didn't make it: honestly, I did not want to deal with placing those. It is just a plain plane, yet I will not do it.
+
+<ImageRow caption="The first torch station, real and in 3D.">
+  <Figure src={torchStationReal} alt="The real torch station: a table with the sign and a basket full of torches" />
+  <Figure src={torchStationModel} alt="The same torch station in the 3D model" />
+</ImageRow>
+
+<ImageRow caption="Jerry, real and in 3D.">
+  <Figure src={jerryReal} alt="Jerry the hamster peeking over the rim of the real basket of torches" />
+  <Figure src={jerryModel} alt="Jerry as a cut-out card in the blue 3D basket with the je zaklampje label" />
+</ImageRow>
+
+I also added the mini torches on the sides, which we attached to the table with the metal wire. We needed those in real life to light up the posters. The model also has a night-coloured hemisphere light, so it is dark in the 3D version of the Pompenzaal as well, and I needed the torches there too to light up the posters. To do so, I added a small spotlight to each torch.
+
+<Figure src={lowPolyTorch} alt="Two 3D tables with Jerry and the basket, with a small low-poly torch attached to the side" caption="Quick low-poly model of the torch." />
+
+<Figure src={jerryLit} alt="Jerry and the basket in the dark model, lit by the spotlight of a mini torch" caption="Jerry, lit up by the light now." align="left" />
+
+## Into the code
+
+Then the new hall went into our code, the 3D room we use to show the installation in the browser. I exported the model again as a new `room.glb` and swapped it in. I also updated both scenes on the walls to the final version from the jury and the event, with the new pipe positions and the colours from our colour grading (see <a class="pill" href={withBase('/posts/build-week-day-5/')}>Build week: day 5 →</a>).
+
+<Figure src={hallBrowser} alt="The new 3D hall in the browser, with the final scenes and glowing pipes on the wall" caption="The new hall in the browser, with the final scenes on the walls." align="wide" />
+
+To make it feel like the real night, I added the lights: the glow of the LED strips inside the pipes, the light strip along the floor and the small torches. Then I updated the colours so the 3D room matches the real one.
+
+<Figure src={pipesLedBrowser} alt="The glowing pipes on the wall and the blue LED strip along the floor in the browser" caption="The glowing pipes and the LED strip along the floor." align="wide" />
+
+Last, I added the poster images. I saved them as JPGs instead of PNGs, so the files stay small and the room loads faster.
+
+<ImageRow caption="The first torch station with its sign (left) and Jerry next to the lit meaning poster (right).">
+  <Figure src={torchStationBrowser} alt="The first torch station in the browser, with its sign and basket" />
+  <Figure src={jerryPosterBrowser} alt="Jerry on the table below the lit meaning poster and the glowing pipe" />
+</ImageRow>
+
+Now the 3D room shows the installation almost exactly as it was on the night, so anyone can walk through it, even after the hall is empty again.
+
+## Up next
+
+Next up is the actual event! Very excited, but also a little nervous. Of course you, reader, do not have to experience these emotions, as you can just click "Next article" and immediately see what happened. Let's go over to the next post: An eventful evening.
