@@ -1,0 +1,107 @@
+---
+title: "Scene 1: Here we go again"
+description: "Scene 1: breathing sprouts and water trails"
+date: 2026-12-08
+author: miriam
+tags: [design, development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import sketchBreathing from './sketch-breathing.png';
+import sketchOxygen from './sketch-oxygen.png';
+import tryoutSprout from './tryout-sprout.png';
+import tryoutOxygen from './tryout-oxygen.png';
+import blenderSprout from './blender-sprout.png';
+import sproutCode1 from './sprout-code-1.png';
+import sproutCode2 from './sprout-code-2.png';
+import waterCracked from './water-cracked.png';
+import waterBubblesRoots from './water-bubbles-roots.png';
+import waterBubblesFollow from './water-bubbles-follow.png';
+import waterTrail from './water-trail.png';
+import waterAroundLines from './water-around-lines.png';
+import waterRoots1 from './water-roots-1.png';
+import waterRoots2 from './water-roots-2.png';
+import hiddenRootsSketch from './hidden-roots-sketch.png';
+import hiddenRootsCode from './hidden-roots-code.png';
+import blobsSketch from './blobs-sketch.png';
+import blobsCode from './blobs-code.png';
+
+During the test moment with the teachers (see <a class="pill" href={withBase('/posts/ttt-teacher-testing-time/')}>TTT: Teacher testing time →</a>), we found out that the first scene was still not very clear. People weren't sure what to do, and after the small roots appeared, they expected something else to happen. So it was back to scene one, again.
+
+## The breathing sprouts idea
+
+People expected more from the small roots, so first we tried to figure out how to make something more of the sprouts themselves. The idea is close to the second projection: the sprout's leaves visibly open and close, breathing in sync with the branches, and oxygen particles come out of the plant. The particles move up and to the right, visually guiding people towards the second projection.
+
+<ImageRow caption="FigJam sketches of our idea with the sprout breathing.">
+  <Figure src={sketchBreathing} alt="FigJam sketch of a sprout with arrows showing its leaves opening and closing, and blue oxygen bubbles rising from a second sprout, with handwritten notes" />
+  <Figure src={sketchOxygen} alt="FigJam sketch of oxygen bubbles drifting up and to the right from a sprout, with notes on the sprouts growing into a small flower" />
+</ImageRow>
+
+We first tried coding this to see how it would look, and we all really liked it. Now we need to adjust the visuals and test whether it's enough, so people don't expect anything more.
+
+<ImageRow caption="Code tryout of our idea with the sprout breathing.">
+  <Figure src={tryoutSprout} alt="Scene 1 in code: a small green sprout on glowing blue roots between the pipes" />
+  <Figure src={tryoutOxygen} alt="The same sprout with small oxygen particles rising from it towards the right" />
+</ImageRow>
+
+## Creating a 3D sprout
+
+I wanted to make the sprouts more visually interesting and connected to the second scene, so I wanted to make them in 3D, like the lilies. This time I asked Claude to create the sprout in Blender for me, using a reference photo of a real seedling, and then adjusted it together with it until it looked right. The two main things I asked for: the leaves had to be able to open and close for the breathing, and the sprout had to have as few vertices as possible, so it wouldn't slow down the projection. After a few prompts, I got a result I was happy with.
+
+<Figure src={blenderSprout} alt="The low-poly 3D sprout with two green leaves in Blender" caption="The 3D sprout in Blender." align="wide" />
+
+## Adding the 3D sprout to code
+
+In the code, the sprout comes up out of the ground with its leaves still half closed. They keep opening smoothly while it grows, and once fully open, the leaves breathe with the roots, only half closing so they never look shut. Then the oxygen particles start: the same soft dots as the lilies in scene two, just bigger and a bit glowier. To make the breathing a bit more visually interesting, the leaves leave a soft glow behind them as they move.
+
+<ImageRow wide caption="The 3D sprout in code.">
+  <Figure src={sproutCode1} alt="Scene 1 with the settings panel open: the 3D sprout growing out of the roots, leaves still closed" />
+  <Figure src={sproutCode2} alt="The 3D sprout with its leaves open, on glowing blue roots below the pipe" />
+</ImageRow>
+
+## Water trail
+
+Alongside the testing issue, one thing I noticed about the first scene is that nothing really happens when you're just moving around. In the second scene, you create branches as you move, but here nothing happens unless you move over the electricity lines. So I thought of adding a water trail or effect that makes it more engaging when people are just moving around.
+
+I tried different ideas: a subtle water trail with a cracked pattern under it, ripples, bubbles forming around the electricity roots, bubbles that follow how you move, and water that stays around the electricity lines. It was hard to know what would still look good whether one or twenty people were using it.
+
+<ImageRow wide columns={2} caption="Different water experiments.">
+  <Figure src={waterCracked} alt="A subtle water trail behind the light, with a cracked pattern under it" />
+  <Figure src={waterBubblesRoots} alt="Small bubbles forming around the electricity roots" />
+  <Figure src={waterBubblesFollow} alt="Bubbles following the movement of the light" />
+  <Figure src={waterTrail} alt="A soft water trail flowing down behind the water blob" />
+  <Figure src={waterAroundLines} alt="Water staying around the electricity line where the light passed" />
+</ImageRow>
+
+## Connecting the water to the roots
+
+I liked how the water trail looked, but it felt like two separate waters on top of each other: the blob under your light and the trail behind it. So I made the trail start from the blob itself, so it reads as one.
+
+I also wanted to connect the trail to the roots. So when you pass over an electricity line, a bit of water now stays around it, depending on how fast you move. Moving fast, almost nothing stays. Moving slowly, more water stays, and then it slowly draws back into the line. This way, slowing down is rewarded with something to look at.
+
+<ImageRow caption="The water trail starting from the blob, and water staying around the electricity lines.">
+  <Figure src={waterRoots1} alt="The water blob on an electricity line, with glowing water spreading out around the line" />
+  <Figure src={waterRoots2} alt="The water blob with a short trail, and water drawing back into the roots" />
+</ImageRow>
+
+## Roots hiding under the water
+
+In the first version of the water on the electricity lines that Claude made, there were also faint outlines around the roots. The water left a few thin streaks next to each line, and in the empty spaces between the lines, they almost looked like copies of the electricity. They weren't supposed to be there, so I asked to remove them, but I thought it actually looked quite interesting. Then it also gave me an idea: what if there are more roots hiding under the surface, and the water reveals them as you move over them?
+
+First, I drew extra roots in between the electricity lines on top of a screenshot of the scene. Then I gave that image to Claude to turn into code. In the code they're invisible, and they only show up for a moment where your water passes over them, then dry away again.
+
+<ImageRow caption="The sketch with extra roots drawn in between the lines (left), and the hidden roots showing up under the water in code (right).">
+  <Figure src={hiddenRootsSketch} alt="A screenshot of scene 1 with many extra thin roots drawn in between the electricity lines" />
+  <Figure src={hiddenRootsCode} alt="The water blob revealing faint extra roots around it as it moves over the wall" />
+</ImageRow>
+
+I also tried a second version of this, with a new sketch that mixed lines with blobs of water in between the roots. In the code, the blobs appeared under your water the same way as the roots, and they even wobbled slightly to feel more alive. But I didn't really like how it looked: it felt too busy and took away from the roots, so we're not continuing with that one.
+
+<ImageRow caption="The second version: the sketch with water blobs (left), and the result in code (right).">
+  <Figure src={blobsSketch} alt="A sketch of wobbly water blob outlines filling the spaces between the roots" />
+  <Figure src={blobsCode} alt="The water blob with blobby water shapes showing up around it" />
+</ImageRow>
+
+## Up next
+
+We agreed that we all liked the version with the roots hiding under the water, and now we will need to adjust the code for better performance and test it out with people.

@@ -52,4 +52,5 @@ export const readingOrder: string[] = [
 	'ttt-teacher-testing-time',
 	'fourth-times-the-charm',
 	'build-week-day-1-and-2',
+	'scene-1-here-we-go-again',
 ];
