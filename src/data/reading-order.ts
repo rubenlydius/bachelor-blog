@@ -50,4 +50,5 @@ export const readingOrder: string[] = [
 	'optimus-prime',
 	'twas-the-night-before-test-mas',
 	'ttt-teacher-testing-time',
+	'fourth-times-the-charm',
 ];
