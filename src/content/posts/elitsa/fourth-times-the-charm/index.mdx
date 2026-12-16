@@ -1,0 +1,128 @@
+---
+title: "Fourth time's the charm"
+description: "No context, more freedom: testing it like visitors at the festival"
+date: 2026-12-07
+author: elitsa
+tags: [ux]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import sharedSprout from './shared-sprout.png';
+import connectionFlower from './connection-flower.png';
+import group1Screen from './group-1-screen.png';
+import newSprout from './new-sprout.png';
+
+export const board = 'https://www.figma.com/board/OvVLzZy6et4hOgKfZRv6rX/bachelor';
+
+## What we changed after round 3
+
+Round 3 gave us a long to-do list (see <a class="pill" href={withBase('/posts/round-3rd-times-the-charm/')}>Round 3rd time's the charm →</a>). Before round 4 we worked through most of it:
+
+**Scene 1**
+
+- Something to do together: when two people stand close, their bubbles join and grow one bigger sprout.
+- Slightly bigger sprout leaves, and sprout roots that are less flowy.
+- Sprouts stay longer, so there is time to see them breathe.
+- The water bubble no longer covers the sprout: it now sinks down into the sprout's roots.
+
+**Scene 2**
+
+- The connection flower got its own animation, so it stands out from the normal flowers.
+- Flowers stay longer after a connection.
+
+**Both scenes**
+
+- Sounds (see <a class="pill" href={withBase('/posts/hear-me-out/')}>Hear me out →</a>).
+- The same background in both scenes, so they feel like one space.
+- The camera is mapped better, so people can reach the whole wall.
+- All signs printed and tested for real.
+
+<ImageRow wide caption="The bigger sprout you grow together (left) and the connection flower's new animation (right).">
+  <Figure src={sharedSprout} alt="Scene 1: blue roots running out of a pipe on a dark wall, leading to a bigger sprout grown by two lights together and a smaller sprout next to it" />
+  <Figure src={connectionFlower} alt="Scene 2: green stems following two lights, and a pale blue connection flower blooming where the two lights meet" />
+</ImageRow>
+
+Some suggestions from round 3 we decided not to do:
+
+- **Breathing only at the ends of the big roots:** we put the breathing in the sprouts instead.
+- **Making the currents read more as electricity:** it was already clear for most testers.
+- **Water from the pipe going from wide to thin, and water flowing on into the second pipe:** we didn't understand this one, and only one person suggested it.
+
+Two things were still open going into this round: a clear result in scene 1 that tells you when to move on, and testing with both projections.
+
+## Prepping the questions
+
+For this round we wanted to get as close as possible to the festival. Visitors won't get any explanation, so our testers didn't either. We only said "Feel free to have a look" and let them play around and find things out on their own.
+
+That meant rewriting our questions. Instead of a list of tasks, most of them became things to observe, marked with (Observe). This is just to see what people do first, if they find the sprout on their own, if they wait for it, if they come close to each other in scene 2 and so on. We only asked a few questions in between, and only after they had a chance to discover things themselves, like "What made that blue flower appear?" if they didn't say it first. We added the new questions to our testing dashboard as Observations - Round 4.
+
+<FigmaEmbed src={board} node="2586-20809" title="Observations - Round 4" caption="Our observation-first questions for round 4." align="wide" />
+
+## Group 1: no context, one screen
+
+Our first group was two people who knew nothing about the project. We only had one projection set up, so they tried scene 1 and scene 2 one after the other on the same screen.
+
+<Figure src={group1Screen} alt="Scene 1 projected on a pull-down screen in a dark room: blue pipes with pale roots spreading across the wall" caption="What the screen looked like during testing with group 1." />
+
+Without any context, both testers figured out what to do by themselves. They went straight for the torches, pointed them at the wall and explored before we asked anything. They described it as "bringing it back to life" and "flowers, life, photosynthesis".
+
+The connection flower finally worked: P1 found out on their own that blue flowers appear when you come close to each other ("It works!"). P2 followed the roots and saw scene 2 as the next stage of growing a flower.
+
+Other things we noticed:
+
+- The sprout takes too long to appear after you stand still, so P2 thought hers wasn't working.
+- Small, fast zig-zag moves keep the stems long: a bug in how we measure speed.
+- P1 thinks 2-3 minutes is the right length, and that people will get bored after that, which is what we want.
+- The hamster return sign made them laugh, and they said they would return the torches.
+- We forgot to ask about the sprout's breathing, and without a speaker we couldn't really test the sound.
+
+## What we changed after the test moment and group 1
+
+Both group 1 and the lecturers at the test moment (see <a class="pill" href={withBase('/posts/ttt-teacher-testing-time/')}>TTT: Teacher testing time →</a>) ran into the same problem. Scene 1 has no clear moment that tells you it's done, and the wait for the sprout feels too long. Since we knew it would come up again with group 2, we changed it right away instead of waiting for the end of the round.
+
+The sprout now has its own animation that shows it coming alive, and when it's done, its oxygen bubbles float off towards scene 2. That way you know the sprout is finished, and the bubbles show you where to go next, without any text. You can read more about how we made it in <a class="pill" href={withBase('/posts/scene-1-here-we-go-again/')}>Scene 1: Here we go again →</a>.
+
+<Figure src={newSprout} alt="A green sprout on glowing blue roots, with small white oxygen bubbles rising from it and drifting up to the right" caption="The new sprout animation, with its oxygen bubbles drifting towards scene 2." />
+
+## Group 2: in the wild
+
+For group 2 we decided not to recruit another set group. By then the installation was standing, and people kept walking up to it on their own: students, lecturers around the test moment and Transfo workers during build week. Most of them didn't know the project at all, so they were no-context testers anyway and, even better, they didn't know they were being tested.
+
+We knew that a recruited group usually knows it's a test and tries to do it "right", and we confirmed this with some research, of course. People act differently when they know they're being tested (Hornecker & Nicol, 2012), while at the festival nobody will tell visitors what to do either. So instead of guerrilla testing, where you approach people and give them small tasks, we did in-the-wild observation: no tasks and no questions, we just watched what about 10 passers-by did. That is the closest we can get to the festival before the actual festival.
+
+## From observations to conclusions
+
+For group 2 we worked like a funnel. First we wrote down every interaction as it happened, one row per person, without interpreting it (the raw data). Then we regrouped those rows by our observation questions, so patterns across people became visible. For example, almost everyone went straight for a light, scene 2 made people stay and draw, and some joined in because they saw others playing. Last, we boiled that down to a few sentences and turned them into things to change.
+
+This reminds me of the AIDA funnel we learned for marketing, but only the funnel part ha-ha. Here, each step has less text but more meaning, a bit like the DIKW pyramid (data → information → knowledge; Ackoff, 1989). It also makes our conclusions traceable, so every point in the summary can be followed back to the people it came from.
+
+<FigmaEmbed src={board} node="2941-20775" title="In-the-wild testing: the makeshift DIKW pyramid" caption="Our process for in-the-wild testing → the makeshift DIKW pyramid." align="wide" />
+
+What we saw:
+
+- Almost everyone went straight for a light: a torch from the basket, or their phone flashlight. One Transfo worker even turned the torches on when it was still too light to see anything.
+- In scene 1, people played with moving the water around and grew sprouts.
+- In scene 2, they drew and wrote with the stems, and one person even tried cursive. A person who joined our group 1 test played for a long time and thought it was clever how we track the light.
+- People joined in when they saw others playing, the honeypot effect we read about earlier (Wouters et al., 2016).
+- A Transfo worker tried the torches while it was still too light to see anything, so we told them about the concept. They weren't thinking about a meaning at all, but they really enjoyed hearing how everything connects: light, water (Pompenzaal!), photosynthesis. You could see it click with the oh so regular reply we get → "Aaaahhh". So the meaning doesn't have to be found while playing: discovering it afterwards is part of the fun, which is what our meaning poster is for.
+- Lots of smiles and comments like "cool" and "I like the animations".
+
+Not everything went smoothly. One person didn't know how to turn the torch on, and during setup the signs weren't lit yet, so we had to tell a lecturer to take a torch. One visitor tried on purpose to break it, and the light acted weird for a moment, which we fixed by adjusting the threshold.
+
+The downside of this method is that we have almost no quotes. The setup was also not always fully done, so some people only interacted with one scene or the other, or didn't get the full picture of how it will be. We also couldn't clearly see if the new sprout moment works.
+
+## Round 4 conclusion
+
+Both groups showed the same thing: people understand what to do without any explanation, and they enjoy it. The connection flower is understood on its own now, and scene 2 makes people stay and draw. What's left are small things: light up the signs, leave one torch on so people see how it turns on, set the threshold for the hall every evening, and keep an eye on the new sprout moment and the sound.
+
+Our biggest in-the-wild test is still to come... the event itself :O
+
+## Up next
+
+Next up, we finally get to the build week! We have access to the Pompenzaal to set up and build our installation. We can also adjust different settings, colours and visuals of the experience, so that it's all ready for the event on Saturday, 12 December.
+
+## Sources
+
+- Ackoff, R. L. (1989). From data to wisdom. *Journal of Applied Systems Analysis, 16*, 3–9.
+- Hornecker, E., & Nicol, E. (2012). What do lab-based user studies tell us about in-the-wild behavior? Insights from a study of museum interactives. In *Proceedings of the Designing Interactive Systems Conference (DIS '12)* (pp. 358–367). ACM. Retrieved 9 December, from <a href="https://dl.acm.org/doi/10.1145/2317956.2318010" target="_blank" rel="noopener noreferrer">https://dl.acm.org/doi/10.1145/2317956.2318010</a>
+- Wouters, N., Downs, J., Harrop, M., Cox, T., Oliveira, E., Webber, S., Vetere, F., & Vande Moere, A. (2016). Uncovering the honeypot effect: How audiences engage with public interactive systems. *DIS 2016*. Retrieved 2 November, from <a href="https://dl.acm.org/doi/10.1145/2901790.2901796" target="_blank" rel="noopener noreferrer">https://dl.acm.org/doi/10.1145/2901790.2901796</a>

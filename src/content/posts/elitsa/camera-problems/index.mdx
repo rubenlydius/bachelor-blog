@@ -1,0 +1,104 @@
+---
+title: "Camera problems"
+description: "One 10 metre cable and the five stages of grief"
+date: 2026-12-11
+author: elitsa
+tags: [development]
+draft: false
+---
+import { url as withBase } from '../../../../lib/url';
+import cameraFeed from './camera-feed.png';
+import systemReport from './system-report.png';
+import cameraTester from './camera-tester.png';
+import laptopHiding from './laptop-hiding.png';
+
+Every project needs that one problem that eats a whole week (or more). Ours was a 10 metre USB cable.
+
+Each scene runs on its own laptop, projector and Logitech C270 webcam, pointed at the visitors. The laptops are too far from the cameras, so we ordered two identical 10 m USB-A extension cables. On top of that, my MacBook Air only has USB-C, so the camera goes through a hub.
+
+## 1. Denial
+
+### "It worked at school"
+
+We tested the tracking a lot: at school, and on day 1 in the Pompenzaal. But always with one camera, and only one of the two extension cables. Big mistake. On day 2, when we tested both scenes in the dark for the first time (see <a class="pill" href={withBase('/posts/build-week-day-1-and-2/')}>Build week: day 1 & 2 →</a>), the second camera didn't work. When the code asked for the camera, its LED turned on for a second and then off again, and no frames came in.
+
+<Figure src={cameraFeed} alt="The macOS camera indicator showing Google Chrome using the camera, above an empty, blurry grey camera feed" caption="The camera &quot;feed&quot; I was &quot;receiving&quot;." align="left" />
+
+## 2. Anger
+
+### "But it's the exact same cable"
+
+The camera worked when plugged straight into the laptop. My mouse and a USB stick worked through the cable too. So why did the exact same cable work with the other camera, and not with this one?
+
+What I learned is that USB 2.0 is designed for cables up to 5 m, and ours are 10 m without any booster inside. A mouse barely uses power or data, and a USB stick simply sends data again when something gets lost on the way. A webcam is different: it sends live video without resending anything, and needs more power as soon as it starts streaming. At double the length USB is made for, tiny differences between two "identical" cables decide whether it just about works. So one cable passed and the other didn't.
+
+## 3. Bargaining
+
+### "Maybe if I just…"
+
+I spent a long time troubleshooting:
+
+- swapping cables, cameras, laptops and ports, to find out which part was the problem
+- checking the Mac's System Report: the C270 showed up through the cable (480 Mb/s, 500 mA), so the connection itself was there
+- plugging a charger into the hub so it had its own power, and keeping the laptop on its charger instead of the battery
+- cleaning the contacts, in case dust was adding resistance (like with SD cards)
+- testing in Photo Booth and in CameraController, so it wasn't our own code
+- building a camera tester (below)
+
+<Figure src={systemReport} alt="The Mac System Report listing the C270 HD webcam on the USB bus at 480 Mb/s with 500 mA of power, with the link speed and power underlined in red" caption="Troubleshooting: the camera shows up in my system report just fine, no disconnection." align="wide" />
+
+Photo Booth always asks the camera for its biggest image. So maybe the cable could still handle a smaller one? I made a small test page that tries different sizes, from 160×120 up to 1280×720, 5 seconds each. It shows a green light when frames come in, and a red one when they stop or when the camera drops out.
+
+```js
+const constraints = {
+  audio: false,
+  video: {
+    deviceId: cameraSelect.value ? { exact: cameraSelect.value } : undefined,
+    width: { ideal: preset.width, max: preset.width },
+    height: { ideal: preset.height, max: preset.height },
+    frameRate: { ideal: preset.fps, max: preset.fps },
+  },
+};
+stream = await navigator.mediaDevices.getUserMedia(constraints);
+
+track.addEventListener('ended', () => {
+  dropped = true;
+  setLight('fail', 'Camera dropped');
+});
+```
+
+The result was that even at the smallest size, 160×120 at 15 frames per second, the camera turned on for a second and then off. So it wasn't about the amount of data. Together with the swaps, that settled it → the problem was in that one cable.
+
+<Figure src={cameraTester} alt="The camera resolution test page with buttons for sizes from 160×120 up to 1280×720, stuck on Starting at 160×120 with no frames coming in" caption="Our camera tester: no frames, at any size." align="wide" />
+
+## 4. Depression
+
+### "The cable that never came"
+
+We emailed the shop, they were really nice about it and created a replacement order right away, and we didn't even have to send the broken cable back. Problem solved? Of course... not.
+
+Our very first order had already gone wrong because the website gave an error, and when I tried again, autocomplete filled in my phone number but also changed my address into one that doesn't exist. That parcel went back to the shop and they sent it again to the right address. But the replacement cable went to the old, non-existent address again, and got returned again. My emails asking them to please send it to the right address weren't read, so in the end a friend in the Netherlands called them for us. They sent it again on 11 December (the day before the event, btw), and hopefully it arrives the next day.
+
+## 5. Acceptance
+
+### "Fine, we'll move the laptop"
+
+We couldn't wait for the cable, so for the rehearsal on 11 December we used our plan B. We put the laptop right next to the camera and plugged the camera straight into it, no extension. To keep it running all evening, I set the laptop to never go to sleep, even with the lid closed. And it worked.
+
+### The ending → the plot twist
+
+The new cable arrived on Saturday, the day of the event. We plugged it in and… the camera turned on for a second and then off. Exactly the same as the old one. Meanwhile, our first cable still works perfectly.
+
+So out of three identical cables, only one works. That's what being at the limit looks like: a 10 m cable without a booster is twice as long as USB 2.0 is made for, so small differences in how each cable is made decide whether a webcam just about works or not. Our first cable happens to be a lucky one. Good thing plan B already worked at the rehearsal, so the laptop stayed right next to the camera for the event and visitors never noticed a thing.
+
+<Figure src={laptopHiding} alt="The installation during the event, with a projection on the wall and an arrow labelled my laptop pointing at the laptop on the floor next to the camera" caption="Where the laptop was &quot;hiding&quot; during the event." align="left" />
+
+## What we learned
+
+- Test every part of the setup, not one of two. Two "identical" cables are not always identical.
+- USB 2.0 is made for up to 5 m. A second cable of the same kind won't fix that. For longer runs, we need to use an active (booster) cable, or move the laptop closer and run long HDMI and power cables instead.
+- Always have a plan B, and put your new address at the top of the email.
+
+## Up next
+
+We are now going to look at the last day of the build week before the event at Transfo Zwevegem: day 5! (see <a class="pill" href={withBase('/posts/build-week-day-5/')}>Build week: day 5 →</a>)
